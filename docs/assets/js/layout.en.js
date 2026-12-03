@@ -32,9 +32,23 @@
     return /^G-[A-Z0-9]+$/i.test(id) ? id : "";
   }
 
+  // Không đếm lượt xem khi chạy thử trên máy (localhost, file:) và trên trình duyệt
+  // của chủ site: mở bất kỳ trang nào với ?notrack=1 một lần (bật lại bằng ?notrack=0).
+  function trackingDisabled() {
+    if (!/(^|\.)onetool\.vn$/i.test(location.hostname)) return true;
+    try {
+      const q = new URLSearchParams(location.search).get("notrack");
+      if (q === "1") localStorage.setItem("ot-notrack", "1");
+      if (q === "0") localStorage.removeItem("ot-notrack");
+      return localStorage.getItem("ot-notrack") === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
   function injectGoogleAnalytics() {
     const id = getGaMeasurementId();
-    if (!id) return;
+    if (!id || trackingDisabled()) return;
     if (document.getElementById("ot-ga") || window.__OT_GA_LOADED) return;
     window.__OT_GA_LOADED = true;
 

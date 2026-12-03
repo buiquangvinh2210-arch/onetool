@@ -349,8 +349,8 @@ window.OTCatalog = {
       desc: "Create a QR code from a link or text, preview it and download a PNG to print. Free, no sign-up needed."
     },
     "lunar-calendar": {
-      title: "Vietnamese Lunar Calendar Today — Perpetual Calendar 2026 | OneTool",
-      desc: "See today's lunar date, auspicious days, lucky hours, holidays and a Tết countdown. Quick lunar ↔ solar conversion and yearly memorial reminders. Free."
+      title: "Vietnamese Lunar Calendar Today — Tet 2027 Date & Holiday | OneTool",
+      desc: "See today's Vietnamese lunar date, auspicious days and lucky hours. Tet 2027 (Year of the Goat) falls on Saturday 6 Feb 2027, with a 7-day holiday from 4 to 10 Feb 2027 and a countdown. Convert lunar and solar dates, save anniversaries."
     },
     "currency-convert": {
       title: "Currency Converter Online — USD to VND Live Rates | OneTool",
@@ -1982,7 +1982,7 @@ window.OTCatalog = {
       related: ["salary-calculator", "vietqr", "currency-convert"]
     },
     "lunar-calendar": {
-      keywords: "lunar calendar today, vietnamese lunar calendar 2026, lunar date today, auspicious days, lucky hours, good days calendar, tet countdown, lunar new year 2027, solar to lunar date converter, lunar to solar converter, heavenly stems earthly branches, solar terms",
+      keywords: "lunar calendar today, tet 2027, vietnam tet holiday 2027, lunar new year 2027 date, vietnamese lunar calendar 2026, lunar date today, auspicious days, lucky hours, good days calendar, tet countdown, solar to lunar date converter, lunar to solar converter, heavenly stems earthly branches, solar terms",
       howto: [
         "Open the Month tab — today is highlighted, and each cell shows both solar and lunar dates.",
         "Click a day to see its Stem–Branch, auspicious hours, day officer and do's / don'ts. Choose an activity under Find good days to highlight suitable days in green.",
@@ -2032,6 +2032,10 @@ window.OTCatalog = {
         {
           q: "When is Lunar New Year 2027?",
           a: "Lunar New Year (Đinh Mùi) is on **Saturday 6 Feb 2027**. The Bính Ngọ year has a short 12th month, so there's no 30th — New Year's Eve is the 29th of the 12th month (5 Feb 2027). The page has a countdown to Tết."
+        },
+        {
+          q: "How long is the Tet 2027 holiday?",
+          a: "Public-sector employees get **7 consecutive days off**, from Thursday 4 Feb 2027 to Wednesday 10 Feb 2027 (the 28th of the 12th lunar month to the 5th day of Tet). Private-sector employees get 5 paid Tet days; the exact dates are set by each company."
         },
         {
           q: "Can I save memorial days by the lunar calendar?",

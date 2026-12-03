@@ -348,8 +348,8 @@ window.OTCatalog = {
       desc: "Tạo QR từ link hoặc văn bản, xem trước, tải PNG in/dán. Miễn phí, không cần đăng ký."
     },
     "lunar-calendar": {
-      title: "Lịch âm hôm nay - Lịch vạn niên 2026 | OneTool",
-      desc: "Xem lịch âm hôm nay, ngày hoàng đạo, giờ tốt, ngày lễ và đếm ngược Tết. Đổi ngày âm dương nhanh, lưu ngày giỗ hằng năm. Miễn phí."
+      title: "Lịch âm hôm nay - Lịch vạn niên, Tết 2027 nghỉ mấy ngày | OneTool",
+      desc: "Xem lịch âm hôm nay, ngày hoàng đạo, giờ tốt. Tết Đinh Mùi vào Thứ Bảy 06/02/2027, nghỉ Tết 7 ngày từ 04/02 đến 10/02/2027, có đếm ngược. Đổi ngày âm dương, lưu ngày giỗ."
     },
     "currency-convert": {
       title: "Đổi tiền tệ online — USD sang VND realtime | OneTool",
@@ -1981,7 +1981,7 @@ window.OTCatalog = {
       related: ["salary-calculator", "vietqr", "currency-convert"]
     },
     "lunar-calendar": {
-      keywords: "lịch âm hôm nay, lịch vạn niên 2026, lịch âm 2026, xem ngày âm, ngày hoàng đạo, giờ hoàng đạo, xem ngày tốt xấu, xem ngày tốt khai trương, xem ngày cưới, đếm ngược tết, nhắc ngày giỗ âm lịch, đổi lịch âm dương, dương lịch sang âm lịch, can chi, tiết khí",
+      keywords: "lịch âm hôm nay, tết 2027, lịch nghỉ tết 2027, tết 2027 nghỉ mấy ngày, lịch vạn niên 2026, lịch âm 2026, xem ngày âm, ngày hoàng đạo, giờ hoàng đạo, xem ngày tốt xấu, xem ngày tốt khai trương, xem ngày cưới, đếm ngược tết, nhắc ngày giỗ âm lịch, đổi lịch âm dương, dương lịch sang âm lịch, can chi, tiết khí",
       howto: [
         "Mở tab Lịch tháng — hôm nay được tô màu, mỗi ô có cả ngày dương và ngày âm.",
         "Bấm vào một ngày để xem Can Chi, giờ hoàng đạo, trực ngày và việc nên làm / kiêng kỵ. Chọn việc ở dòng Tìm ngày tốt để lịch tô xanh các ngày hợp.",
@@ -2031,6 +2031,10 @@ window.OTCatalog = {
         {
           q: "Tết Nguyên đán 2027 là ngày nào?",
           a: "Mùng 1 Tết Đinh Mùi là **Thứ Bảy 06/02/2027**. Năm Bính Ngọ có tháng Chạp thiếu nên không có ngày 30 Tết — giao thừa là đêm 29 tháng Chạp (05/02/2027). Trang có đồng hồ đếm ngược đến Tết."
+        },
+        {
+          q: "Tết 2027 được nghỉ mấy ngày?",
+          a: "Công chức, viên chức được nghỉ **7 ngày liên tục**, từ Thứ Năm 04/02/2027 đến hết Thứ Tư 10/02/2027 (28 tháng Chạp đến mùng 5 Tết). Người lao động ở doanh nghiệp được nghỉ 5 ngày Tết có hưởng lương, lịch cụ thể do công ty thông báo."
         },
         {
           q: "Có lưu được ngày giỗ theo âm lịch không?",
