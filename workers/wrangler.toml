@@ -2,6 +2,12 @@ name = "onetool-whisper"
 main = "groq-whisper-proxy.js"
 compatibility_date = "2024-09-01"
 
+# Khách VN thường vào edge Hồng Kông (HKG), nơi Gemini API trả lỗi
+# "User location is not supported". Chạy worker ở Singapore để gọi được Gemini.
+[placement]
+mode = "targeted"
+region = "gcp:asia-southeast1"
+
 # Sau khi deploy: https://onetool-whisper.<ACCOUNT>.workers.dev
 # Secret: wrangler secret put GROQ_API_KEY
 # Tuỳ chọn: wrangler secret put ALLOWED_ORIGINS
