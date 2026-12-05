@@ -888,16 +888,16 @@ window.OTCatalog = {
       howto: [
         "Paste your text (up to 8,000 characters) or open a .txt file.",
         "Choose a male/female voice, style and speed.",
-        "Click Preview to listen on your device, or Create audio file to download a WAV."
+        "Click Preview to hear the opening, or Create audio file and download it."
       ],
       faqs: [
         {
           q: "Is the text to speech tool free?",
-          a: "Yes. OneTool reads text aloud as **natural speech**, lets you preview it on your device and **download a WAV file** — no sign-up needed."
+          a: "Yes. OneTool reads text aloud in **Vietnamese**, lets you preview it right away and **download a WAV file** — no sign-up needed."
         },
         {
           q: "Is my text stored?",
-          a: "Preview runs in your browser. Creating a WAV file sends the text **temporarily** to a speech service — OneTool doesn't store your text or audio."
+          a: "To create the voice, your text is sent **temporarily** to the speech service — OneTool does not store your text or audio files."
         },
         {
           q: "Can it read English?",
@@ -914,7 +914,7 @@ window.OTCatalog = {
         {
           title: "How to convert text to speech",
           paras: [
-            "Paste your text, choose a voice, then click **Preview** (runs on your device) or **Create audio file** to download it. Up to 8,000 characters at a time."
+            "Paste your text, pick a voice, then click **Preview** (hear the opening in the chosen voice) or **Create audio file** to download it. Up to 8,000 characters at a time."
           ]
         },
         {

@@ -887,16 +887,16 @@ window.OTCatalog = {
       howto: [
         "Dán văn bản tiếng Việt (tối đa 8.000 ký tự) hoặc mở file .txt.",
         "Chọn giọng nam/nữ, phong cách và tốc độ.",
-        "Bấm Nghe thử trên máy, hoặc Tạo file âm thanh rồi tải WAV."
+        "Bấm Nghe thử để nghe đoạn đầu, hoặc Tạo file âm thanh rồi tải về."
       ],
       faqs: [
         {
           q: "Text to speech tiếng Việt có miễn phí không?",
-          a: "Có. OneTool đọc văn bản thành **giọng nói tiếng Việt**, nghe thử ngay trên máy và **tải file WAV** — không cần đăng ký."
+          a: "Có. OneTool đọc văn bản thành **giọng nói tiếng Việt**, nghe thử ngay và **tải file WAV** — không cần đăng ký."
         },
         {
           q: "Văn bản có bị lưu không?",
-          a: "Nghe thử chạy trên trình duyệt. Tạo file WAV gửi **tạm thời** tới dịch vụ đọc — OneTool không lưu văn bản hay file âm thanh."
+          a: "Để tạo giọng đọc, văn bản được gửi **tạm thời** tới dịch vụ đọc — OneTool không lưu văn bản hay file âm thanh."
         },
         {
           q: "Đọc được tiếng Anh không?",
@@ -913,7 +913,7 @@ window.OTCatalog = {
         {
           title: "Cách chuyển văn bản thành giọng nói",
           paras: [
-            "Dán đoạn cần đọc, chọn giọng, bấm **Nghe thử** (chạy trên máy) hoặc **Tạo file âm thanh** để tải file. Tối đa 8.000 ký tự mỗi lần."
+            "Dán đoạn cần đọc, chọn giọng, bấm **Nghe thử** (nghe đoạn đầu bằng giọng đã chọn) hoặc **Tạo file âm thanh** để tải file. Tối đa 8.000 ký tự mỗi lần."
           ]
         },
         {

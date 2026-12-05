@@ -1,0 +1,19 @@
+{
+ "Có. OneTool đọc văn bản thành **giọng nói tiếng Việt**, nghe thử ngay và **tải file WAV** — không cần đăng ký.": "Yes. OneTool reads text aloud in **Vietnamese**, lets you preview it right away and **download a WAV file** — no sign-up needed.",
+ "Để tạo giọng đọc, văn bản được gửi **tạm thời** tới dịch vụ đọc — OneTool không lưu văn bản hay file âm thanh.": "To create the voice, your text is sent **temporarily** to the speech service — OneTool does not store your text or audio files.",
+ "Dán đoạn cần đọc, chọn giọng, bấm **Nghe thử** (nghe đoạn đầu bằng giọng đã chọn) hoặc **Tạo file âm thanh** để tải file. Tối đa 8.000 ký tự mỗi lần.": "Paste your text, pick a voice, then click **Preview** (hear the opening in the chosen voice) or **Create audio file** to download it. Up to 8,000 characters at a time.",
+ "Đang tạo bản nghe thử giọng": "Creating a preview with voice",
+ "Đang nghe thử giọng": "Previewing voice",
+ "(đoạn đầu)": "(opening only)",
+ ". Bấm Tạo file âm thanh để có cả bài.": ". Click Create audio file for the full text.",
+ "Giọng chính đang quá tải, chưa nghe thử được giọng": "The main voices are busy, so we couldn't preview voice",
+ ". Thử lại sau ít phút.": ". Try again in a few minutes.",
+ "Giọng chính đang bận nên tạm đọc bằng giọng tiếng Việt của máy (chỉ 1 giọng). Thử lại sau ít phút để nghe giọng đã chọn.": "The main voices are busy, so your device's Vietnamese voice is used for now (one voice only). Try again in a few minutes to hear the voice you picked.",
+ "Có. OneTool đọc văn bản thành giọng nói tiếng Việt, nghe thử ngay và tải file WAV — không cần đăng ký.": "Yes. OneTool reads text aloud in Vietnamese, lets you preview it right away and download a WAV file — no sign-up needed.",
+ "Để tạo giọng đọc, văn bản được gửi tạm thời tới dịch vụ đọc — OneTool không lưu văn bản hay file âm thanh.": "To create the voice, your text is sent temporarily to the speech service — OneTool does not store your text or audio files.",
+ "Bấm Nghe thử để nghe đoạn đầu, hoặc Tạo file âm thanh rồi tải về.": "Click Preview to hear the opening, or Create audio file and download it.",
+ "Nghe thử đọc đoạn đầu bằng giọng đã chọn. Văn bản được gửi tạm tới dịch vụ đọc để tạo giọng — OneTool không lưu văn bản.": "Preview reads the opening in the chosen voice. Your text is sent temporarily to the speech service to create the voice — OneTool does not store it.",
+ "Dán đoạn cần đọc, chọn giọng, bấm <0>Nghe thử</0> (nghe đoạn đầu bằng giọng đã chọn) hoặc <1>Tạo file âm thanh</1> để tải file. Tối đa 8.000 ký tự mỗi lần.": "Paste your text, pick a voice, then click <0>Preview</0> (hear the opening in the chosen voice) or <1>Create audio file</1> to download it. Up to 8,000 characters at a time.",
+ "Có. OneTool đọc văn bản thành <0>giọng nói tiếng Việt</0>, nghe thử ngay và <1>tải file WAV</1> — không cần đăng ký.": "Yes. OneTool reads text aloud in <0>Vietnamese</0>, lets you preview it right away and <1>download a WAV file</1> — no sign-up needed.",
+ "Để tạo giọng đọc, văn bản được gửi <0>tạm thời</0> tới dịch vụ đọc — OneTool không lưu văn bản hay file âm thanh.": "To create the voice, your text is sent <0>temporarily</0> to the speech service — OneTool does not store your text or audio files."
+}

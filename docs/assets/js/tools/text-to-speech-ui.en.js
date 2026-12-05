@@ -160,11 +160,58 @@
   function stopAll() {
     S.stopBrowser();
     try {
+      previewAudio.pause();
+    } catch (_) {}
+    try {
       els.audio.pause();
       els.audio.currentTime = 0;
     } catch (_) {}
     stopWave();
     els.stopBtn.disabled = true;
+  }
+
+  /* Đoạn đầu văn bản (≤ PREVIEW_MAX ký tự, cắt ở cuối câu) để nghe thử nhanh. */
+  const PREVIEW_MAX = 220;
+  function previewSnippet(text) {
+    if (text.length <= PREVIEW_MAX) return text;
+    const head = text.slice(0, PREVIEW_MAX);
+    const cut = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "), head.lastIndexOf("\n"));
+    if (cut >= 60) return head.slice(0, cut + 1).trim();
+    const sp = head.lastIndexOf(" ");
+    return (sp > 60 ? head.slice(0, sp) : head).trim() + "…";
+  }
+
+  /* Bản nghe thử đã tạo: voice|style|đoạn → object URL, đổi qua lại giọng không phải tạo lại. */
+  const previewCache = new Map();
+  const previewAudio = new Audio();
+  previewAudio.addEventListener("play", () => {
+    startWave();
+    els.stopBtn.disabled = false;
+  });
+  previewAudio.addEventListener("pause", stopWave);
+  previewAudio.addEventListener("ended", () => {
+    stopWave();
+    els.stopBtn.disabled = true;
+  });
+  let previewBusy = false;
+
+  async function previewServer(snippet) {
+    const key = voice + "|" + style + "|" + snippet;
+    let url = previewCache.get(key);
+    if (!url) {
+      const res = await S.synthesize(snippet, { voice, style, rate: speed() });
+      if (res.meta && res.meta.provider === "basic") throw new Error("BASIC_VOICE");
+      url = URL.createObjectURL(res.blob);
+      previewCache.set(key, url);
+      if (previewCache.size > 24) {
+        const first = previewCache.keys().next().value;
+        URL.revokeObjectURL(previewCache.get(first));
+        previewCache.delete(first);
+      }
+    }
+    previewAudio.src = url;
+    previewAudio.playbackRate = speed();
+    await previewAudio.play();
   }
 
   async function preview() {
@@ -173,17 +220,40 @@
       setStatus("Enter some text before previewing.", "err");
       return;
     }
+    if (previewBusy) return;
     stopAll();
-    if (!("speechSynthesis" in window) || !S.hasBrowserVi()) {
-      /* Máy không có giọng tiếng Việt → tạo bằng giọng trên server thay vì đọc sai bằng giọng ngoại. */
-      setStatus("Your device has no Vietnamese voice, so we are creating it with a server voice…");
-      return createFile();
+    const snippet = previewSnippet(text);
+    const name = currentVoice().name;
+    previewBusy = true;
+    els.previewBtn.disabled = true;
+    setStatus("Creating a preview with voice " + name + "…");
+    try {
+      await previewServer(snippet);
+      setStatus(
+        "Previewing voice " + name + (snippet.length < text.length ? " (opening only)" : "") + ". Click Create audio file for the full text.",
+        "ok"
+      );
+      return;
+    } catch (e) {
+      if (!("speechSynthesis" in window) || !S.hasBrowserVi()) {
+        setStatus(
+          e && e.message === "BASIC_VOICE"
+            ? "The main voices are busy, so we couldn't preview voice " + name + ". Try again in a few minutes."
+            : (e && e.message) || "Couldn't preview.",
+          "err"
+        );
+        return;
+      }
+    } finally {
+      previewBusy = false;
+      els.previewBtn.disabled = false;
     }
+    /* Server lỗi/quá tải → đọc tạm bằng giọng tiếng Việt của máy. */
     try {
       S.previewBrowser(text, { gender: currentVoice().gender, rate: speed(), voice });
       els.stopBtn.disabled = false;
       startWave();
-      setStatus("Previewing with your device's Vietnamese voice (quality varies). Click Create audio file to hear the voice you picked.", "ok");
+      setStatus("The main voices are busy, so your device's Vietnamese voice is used for now (one voice only). Try again in a few minutes to hear the voice you picked.", "err");
       const uEnd = () => {
         stopWave();
         els.stopBtn.disabled = true;
@@ -245,9 +315,12 @@
   els.voiceGrid.addEventListener("click", (e) => {
     const btn = e.target.closest(".tts-voice");
     if (!btn) return;
+    const wasPreviewing = !previewAudio.paused;
     voice = btn.dataset.voice;
     renderVoices();
-    hintIfChanged();
+    /* Đang nghe thử mà đổi giọng → nghe luôn giọng mới để so sánh. */
+    if (wasPreviewing) preview();
+    else hintIfChanged();
   });
 
   document.querySelectorAll(".tts-style").forEach((btn) => {
