@@ -37,6 +37,9 @@
   let busy = false;
   let cloudReady = true;
   let waveTimer = 0;
+  /* Tốc độ đã "nướng" vào file (Google Cloud) thì phát ở 1×; nguồn khác chỉnh bằng playbackRate. */
+  let bakedRate = false;
+  let madeWith = "";
   const ctx = els.canvas.getContext("2d");
 
   function fmt(n) {
@@ -105,13 +108,29 @@
     blob = next;
     objectUrl = next ? URL.createObjectURL(next) : "";
     els.audio.src = objectUrl;
-    els.audio.playbackRate = speed();
+    bakedRate = !!(meta && meta.provider === "google-cloud");
+    applyPlaybackRate();
     els.downloadBtn.disabled = !next;
     const kb = next ? (next.size / 1024).toFixed(0) + " KB" : "";
-    const ext = (next.type || "").includes("mpeg") || (next.type || "").includes("mp3") ? "MP3" : "WAV";
+    const ext = next && ((next.type || "").includes("mpeg") || (next.type || "").includes("mp3")) ? "MP3" : "WAV";
+    els.downloadBtn.textContent = "Download " + ext;
     els.playerMeta.textContent = next
-      ? "File " + ext + " · " + kb
+      ? "File " + ext + " · " + kb + (meta && meta.provider === "basic" ? " · backup voice" : "")
       : "No file yet — click Create audio file.";
+  }
+
+  function settingsKey() {
+    return voice + "|" + style + "|" + speed();
+  }
+
+  function applyPlaybackRate() {
+    els.audio.playbackRate = bakedRate ? 1 : speed();
+  }
+
+  function hintIfChanged() {
+    if (blob && madeWith && madeWith !== settingsKey()) {
+      setStatus("Voice or speed changed. Click Create audio file again to apply it to the download.", "");
+    }
   }
 
   function renderVoices() {
@@ -155,14 +174,16 @@
       return;
     }
     stopAll();
+    if (!("speechSynthesis" in window) || !S.hasBrowserVi()) {
+      /* Máy không có giọng tiếng Việt → tạo bằng giọng trên server thay vì đọc sai bằng giọng ngoại. */
+      setStatus("Your device has no Vietnamese voice, so we are creating it with a server voice…");
+      return createFile();
+    }
     try {
-      if ("speechSynthesis" in window) {
-        speechSynthesis.getVoices();
-      }
       S.previewBrowser(text, { gender: currentVoice().gender, rate: speed(), voice });
       els.stopBtn.disabled = false;
       startWave();
-      setStatus("Previewing on your device…", "ok");
+      setStatus("Previewing with your device's Vietnamese voice (quality varies). Click Create audio file to hear the voice you picked.", "ok");
       const uEnd = () => {
         stopWave();
         els.stopBtn.disabled = true;
@@ -191,14 +212,23 @@
     els.runBtn.disabled = true;
     els.progress.hidden = false;
     stopAll();
-    setStatus("Generating speech…");
+    const long = text.length > 1500;
+    setStatus(long ? "Creating audio for a long text. This can take 20–60 seconds…" : "Generating speech…");
     try {
-      const res = await S.synthesize(text, { voice, style });
+      const res = await S.synthesize(text, { voice, style, rate: speed() });
+      madeWith = settingsKey();
       setBlob(res.blob, res.meta);
       els.audio.play().catch(() => {});
       els.stopBtn.disabled = false;
       startWave();
-      setStatus("File created. Listen on the right or download it.", "ok");
+      if (res.meta && res.meta.provider === "basic") {
+        setStatus(
+          "The main voices are busy, so a backup voice was used (one voice only, no voice choice). Try again in a few minutes to get the voice you picked.",
+          "err"
+        );
+      } else {
+        setStatus("Created audio with voice " + currentVoice().name + ". Listen on the right or download it.", "ok");
+      }
     } catch (e) {
       setStatus(e.message || "Couldn't create the file.", "err");
     } finally {
@@ -217,19 +247,22 @@
     if (!btn) return;
     voice = btn.dataset.voice;
     renderVoices();
+    hintIfChanged();
   });
 
   document.querySelectorAll(".tts-style").forEach((btn) => {
     btn.addEventListener("click", () => {
       style = btn.dataset.style;
       document.querySelectorAll(".tts-style").forEach((b) => b.classList.toggle("is-on", b === btn));
+      hintIfChanged();
     });
   });
 
   els.speedRange.addEventListener("input", () => {
     const r = speed();
     els.speedVal.textContent = r.toFixed(2).replace(/0$/, "") + "×";
-    els.audio.playbackRate = r;
+    applyPlaybackRate();
+    hintIfChanged();
   });
 
   els.input.addEventListener("input", updateChars);

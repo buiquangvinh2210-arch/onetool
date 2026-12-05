@@ -7,7 +7,9 @@
  * POST /           → Whisper (multipart audio) hoặc OCR nếu file là ảnh
  * POST /summarize  → Chat completion tóm tắt (JSON)
  * POST /ocr        → OCR ảnh → chữ (JSON { image, mime, language } hoặc multipart field file)
- * POST /tts        → Text → giọng nói (JSON { text, voice })
+ * POST /tts        → Text → giọng nói (JSON { text, voice, style, rate })
+ *                    Thứ tự: Google Cloud TTS Chirp 3 HD (secret GOOGLE_TTS_API_KEY)
+ *                    → Gemini TTS (GEMINI_API_KEY) → giọng dự phòng cơ bản.
  */
 export default {
   async fetch(request, env) {
@@ -33,7 +35,7 @@ export default {
         {
           ok: true,
           service: "onetool-groq-proxy-cf",
-          version: 21,
+          version: 22,
           features: ["whisper", "summarize", "ocr", "tts"],
           chatModel: chatModelId(env),
           providers: {
@@ -139,10 +141,14 @@ const MAX_TTS_CHARS = 8000;
 const EDGE_TTS_CHUNK = 1500;
 const EDGE_TTS_PARALLEL = 1;
 const GEMINI_TTS_MODELS = [
-  "gemini-2.5-flash-preview-tts",
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
   "gemini-3.1-flash-tts-preview",
-  "gemini-2.5-flash-tts"
+  "gemini-2.5-flash-preview-tts"
 ];
+/* Google Cloud TTS: tối đa 5000 byte/lần; tiếng Việt có dấu ~1,5–3 byte/ký tự. */
+const CLOUD_TTS_CHUNK = 1400;
+const GEMINI_TTS_CHUNK = 1200;
 const GEMINI_TTS_VOICES = [
   "Kore",
   "Aoede",
@@ -963,17 +969,28 @@ async function ttsSpeak(request, cors, env, providers) {
 
   const voice = normalizeTtsVoice(body?.voice);
   const style = normalizeChoice(body?.style, ["natural", "clear", "warm"], "natural");
+  const rate = normalizeTtsRate(body?.rate);
+  const spoken = normalizeViText(text);
 
-  const providersToTry = [
-    {
-      name: "vi",
-      run: () => ttsWithEdgeNeural(text, voice, style)
-    },
-    {
-      name: "vi",
-      run: () => ttsWithViNeural(text)
-    }
-  ];
+  const providersToTry = [];
+  const cloudKey = String(env.GOOGLE_TTS_API_KEY || "").trim();
+  if (cloudKey) {
+    providersToTry.push({
+      name: "google-cloud",
+      run: () => ttsWithGoogleCloud(cloudKey, spoken, voice, style, rate)
+    });
+  }
+  if (providers.gemini) {
+    providersToTry.push({
+      name: "gemini",
+      run: () => ttsWithGeminiLong(providers.gemini, spoken, voice, style, rate, env)
+    });
+  }
+  /* Giọng cơ bản: chỉ 1 giọng, không đổi giọng/tốc độ — chỉ dùng khi 2 nguồn trên lỗi. */
+  providersToTry.push({
+    name: "basic",
+    run: () => ttsWithViNeural(spoken)
+  });
 
   if (!providersToTry.length) {
     return json({ error: "Chưa cấu hình dịch vụ đọc thành tiếng." }, 503, cors);
@@ -982,6 +999,7 @@ async function ttsSpeak(request, cors, env, providers) {
   let lastErr = "Không tạo được giọng đọc.";
   let lastStatus = 502;
   let lastRetry = 8;
+  const skipped = [];
 
   for (const provider of providersToTry) {
     try {
@@ -994,9 +1012,11 @@ async function ttsSpeak(request, cors, env, providers) {
           meta: {
             voice,
             style,
+            rate,
             chars: text.length,
             model: result.model,
-            provider: provider.name
+            provider: provider.name,
+            skipped
           }
         },
         200,
@@ -1006,6 +1026,7 @@ async function ttsSpeak(request, cors, env, providers) {
       lastErr = e.message || lastErr;
       lastStatus = e.status || 502;
       if (e.rateLimited) lastRetry = parseRetryAfterSec(lastErr, e.retryAfter);
+      skipped.push(provider.name + ":" + (e.status || 0) + ":" + String(e.message || "").slice(0, 90));
     }
   }
 
@@ -1043,6 +1064,154 @@ function normalizeTtsVoice(v) {
   const s = String(v || "").trim();
   const hit = GEMINI_TTS_VOICES.find((name) => name.toLowerCase() === s.toLowerCase());
   return hit || "Kore";
+}
+
+function normalizeTtsRate(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 1;
+  return Math.round(Math.max(0.7, Math.min(1.4, n)) * 100) / 100;
+}
+
+/* ---- Chuẩn hoá văn bản tiếng Việt trước khi đọc ---- */
+const VI_ABBR = [
+  [/\bTP\.?\s?HCM\b/g, "Thành phố Hồ Chí Minh"],
+  [/\bTP\.\s?(?=[A-ZÀ-Ỹ])/g, "Thành phố "],
+  [/\bv\.v\./g, "vân vân."],
+  [/\bv\.v\b/g, "vân vân"],
+  [/\/USD\b/g, " một đô la"],
+  [/\bv\/v\b/gi, "về việc"],
+  [/\bUBND\b/g, "Ủy ban nhân dân"],
+  [/\bHĐND\b/g, "Hội đồng nhân dân"],
+  [/\bCSGT\b/g, "cảnh sát giao thông"],
+  [/\bBHXH\b/g, "bảo hiểm xã hội"],
+  [/\bBHYT\b/g, "bảo hiểm y tế"],
+  [/\bTNCN\b/g, "thu nhập cá nhân"],
+  [/\bSĐT\b/g, "số điện thoại"],
+  [/\bThS\.\s?/g, "Thạc sĩ "],
+  [/\bPGS\.\s?/g, "Phó giáo sư "],
+  [/\bGS\.\s?/g, "Giáo sư "],
+  [/\bTS\.\s?/g, "Tiến sĩ "],
+  [/\bBS\.\s?/g, "Bác sĩ "]
+];
+
+function validDayMonth(d, m) {
+  return d >= 1 && d <= 31 && m >= 1 && m <= 12;
+}
+
+function normalizeViText(input) {
+  let s = sanitizeTtsText(input);
+  for (const [re, to] of VI_ABBR) s = s.replace(re, to);
+  /* Ngày dd/mm/yyyy và dd/mm */
+  s = s.replace(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/g, (m, d, mo, y) =>
+    validDayMonth(+d, +mo) ? "ngày " + +d + " tháng " + +mo + " năm " + y : m
+  );
+  s = s.replace(/(^|[^\d\/.,])(\d{1,2})\/(\d{1,2})(?![\d\/])/g, (m, pre, d, mo) =>
+    validDayMonth(+d, +mo) ? pre + "ngày " + +d + " tháng " + +mo : m
+  );
+  s = s.replace(/\b([Nn]gày) ngày /g, "$1 ");
+  /* Giờ: 08:30, 8h30, 8h */
+  s = s.replace(/\b(\d{1,2}):(\d{2})\b/g, (m, h, mi) =>
+    +h < 24 && +mi < 60 ? +h + " giờ" + (+mi ? " " + +mi + " phút" : "") : m
+  );
+  s = s.replace(/\b(\d{1,2})h(\d{2})?\b/g, (m, h, mi) =>
+    +h < 24 ? +h + " giờ" + (mi && +mi ? " " + +mi + " phút" : "") : m
+  );
+  /* Số kiểu Việt: 1.250.000 → 1250000 ; 3,5 → 3 phẩy 5 */
+  s = s.replace(/\b\d{1,3}(?:\.\d{3})+(?:,\d+)?\b/g, (m) => m.replace(/\./g, ""));
+  s = s.replace(/\b(\d+),(\d+)\b/g, "$1 phẩy $2");
+  /* Đơn vị */
+  s = s.replace(/(\d)\s?%/g, "$1 phần trăm");
+  s = s.replace(/(\d)\s?(?:VNĐ|VND|vnđ|vnd|đ)(?!\p{L})/gu, "$1 đồng");
+  s = s.replace(/(\d)\s?USD(?!\p{L})/gu, "$1 đô la");
+  s = s.replace(/\$\s?(\d+(?: phẩy \d+)?)/g, "$1 đô la");
+  s = s.replace(/(\d)\s?km\/h\b/g, "$1 ki lô mét trên giờ");
+  s = s.replace(/(\d)\s?km\b/g, "$1 ki lô mét");
+  s = s.replace(/(\d)\s?kg\b/g, "$1 ki lô gam");
+  s = s.replace(/(\d)\s?(?:m2|m²)(?!\w)/g, "$1 mét vuông");
+  s = s.replace(/(\d)\s?cm\b/g, "$1 xăng ti mét");
+  s = s.replace(/(\d)\s?tr\b/g, "$1 triệu");
+  /* Khoảng: 5-7 → 5 đến 7 (không đụng số điện thoại dài) */
+  s = s.replace(/(^|[^\d-])(\d{1,4})\s?[-–]\s?(\d{1,4})(?![\d-])/g, "$1$2 đến $3");
+  /* Ký hiệu và link */
+  s = s.replace(/https?:\/\/\S+/g, "đường link");
+  s = s.replace(/\s&\s/g, " và ").replace(/\s\+\s/g, " cộng ");
+  s = s.replace(/[*_#~`>|]+/g, " ");
+  return s.replace(/\s+/g, " ").trim();
+}
+
+/* ---- Google Cloud Text-to-Speech (Chirp 3 HD tiếng Việt) ---- */
+async function ttsWithGoogleCloud(key, text, voice, style, rate) {
+  const parts = splitEdgeTtsChunks(text, CLOUD_TTS_CHUNK);
+  if (!parts.length) throw providerError("google-cloud", 400, "Nhập văn bản cần đọc.");
+  let speakingRate = rate;
+  if (style === "clear") speakingRate *= 0.92;
+  speakingRate = Math.round(Math.max(0.5, Math.min(1.6, speakingRate)) * 100) / 100;
+  const name = "vi-VN-Chirp3-HD-" + voice;
+  const buffers = await mapPool(parts, 3, async (part) => {
+    let lastErr;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            input: { text: part },
+            voice: { languageCode: "vi-VN", name },
+            audioConfig: { audioEncoding: "MP3", speakingRate, sampleRateHertz: 24000 }
+          })
+        });
+        const data = await readProviderJson(response, "google-cloud");
+        if (!data?.audioContent) throw providerError("google-cloud", 502, "Không nhận được âm thanh.");
+        return b64ToBytes(data.audioContent);
+      } catch (e) {
+        lastErr = e;
+        const st = Number(e?.status) || 0;
+        if (st === 400 || st === 401 || st === 403 || st === 404) break;
+        await sleep(400);
+      }
+    }
+    throw lastErr;
+  });
+  const out = concatBytes(buffers);
+  if (out.byteLength < 200) throw providerError("google-cloud", 502, "Không nhận được âm thanh.");
+  return { audio: uint8ToBase64(out), mime: "audio/mpeg", model: name };
+}
+
+/* ---- Gemini TTS: chia đoạn, ghép PCM thành 1 WAV ---- */
+/* Trả về { pcm, rate } từ WAV (có RIFF) hoặc PCM thô. */
+function wavPcm(bytes) {
+  if (bytes.byteLength > 44 && String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) === "RIFF") {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const rate = view.getUint32(24, true);
+    let off = 12;
+    while (off + 8 <= bytes.byteLength) {
+      const id = String.fromCharCode(bytes[off], bytes[off + 1], bytes[off + 2], bytes[off + 3]);
+      const size = view.getUint32(off + 4, true);
+      if (id === "data") return { pcm: bytes.subarray(off + 8, Math.min(bytes.byteLength, off + 8 + size)), rate };
+      off += 8 + size + (size % 2);
+    }
+    return { pcm: bytes.subarray(44), rate };
+  }
+  return { pcm: bytes, rate: 0 };
+}
+
+async function ttsWithGeminiLong(key, text, voice, style, rate, env) {
+  const parts = splitEdgeTtsChunks(text, GEMINI_TTS_CHUNK);
+  if (!parts.length) throw providerError("gemini", 400, "Nhập văn bản cần đọc.");
+  /* Model TTS mới coi input là bản đọc nguyên văn — không chèn câu chỉ dẫn để tránh bị đọc to. */
+  const pcms = [];
+  let sampleRate = 24000;
+  let model = "";
+  for (const part of parts) {
+    const res = await ttsWithGemini(key, part, voice, env);
+    model = res.model;
+    const { pcm, rate: r } = wavPcm(b64ToBytes(res.audio));
+    if (r) sampleRate = r;
+    pcms.push(pcm);
+    if (parts.length > 1) pcms.push(new Uint8Array(Math.round(sampleRate * 0.25) * 2));
+  }
+  const wav = pcmToWav(concatBytes(pcms), sampleRate);
+  return { audio: uint8ToBase64(wav), mime: "audio/wav", model };
 }
 
 function geminiTtsModels(env) {

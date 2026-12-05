@@ -84,7 +84,8 @@ window.OTTextToSpeech = (function () {
       body: JSON.stringify({
         text: t,
         voice: opts.voice || "Kore",
-        style: opts.style || "natural"
+        style: opts.style || "natural",
+        rate: Number(opts.rate) || 1
       })
     });
     const raw = await res.text();
@@ -107,21 +108,19 @@ window.OTTextToSpeech = (function () {
     return { blob, mime, meta: data.meta || {} };
   }
 
-  const VOICE_TONE = {
-    Kore: { pitch: 1.02, rateAdj: 1 },
-    Aoede: { pitch: 1.18, rateAdj: 0.94 },
-    Leda: { pitch: 1.3, rateAdj: 1.08 },
-    Zephyr: { pitch: 1.14, rateAdj: 1.12 },
-    Charon: { pitch: 0.82, rateAdj: 0.9 },
-    Puck: { pitch: 0.94, rateAdj: 1.08 },
-    Fenrir: { pitch: 0.72, rateAdj: 1 },
-    Orus: { pitch: 0.86, rateAdj: 0.94 }
-  };
+  /* Chỉ dùng giọng tiếng Việt có sẵn trên máy. Không có thì trả null:
+     đọc tiếng Việt bằng giọng tiếng Anh nghe rất sai. */
+  function browserViVoices() {
+    const list = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    return list.filter((v) => /^vi([-_]|$)/i.test(v.lang || "") || /vietnam/i.test(v.name || ""));
+  }
+
+  function hasBrowserVi() {
+    return browserViVoices().length > 0;
+  }
 
   function pickBrowserVoice(gender) {
-    const list = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-    const vi = list.filter((v) => /vi/i.test(v.lang) || /vietnam/i.test(v.name));
-    const pool = vi.length ? vi : list;
+    const pool = browserViVoices();
     if (!pool.length) return null;
     const wantFemale = gender !== "male";
     const named = pool.find((v) => {
@@ -140,14 +139,14 @@ window.OTTextToSpeech = (function () {
     if (!window.speechSynthesis) throw new Error("Your browser doesn't support preview playback.");
     const t = String(text || "").trim();
     if (!t) throw new Error("Enter the text to read aloud.");
+    const voice = pickBrowserVoice(opts.gender);
+    if (!voice) throw new Error("NO_VI_VOICE");
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(t);
-    u.lang = "vi-VN";
-    const tone = VOICE_TONE[opts.voice] || VOICE_TONE.Kore;
-    u.rate = Math.max(0.7, Math.min(1.35, (Number(opts.rate) || 1) * tone.rateAdj));
-    u.pitch = tone.pitch;
-    const voice = pickBrowserVoice(opts.gender);
-    if (voice) u.voice = voice;
+    u.lang = voice.lang || "vi-VN";
+    u.voice = voice;
+    u.rate = Math.max(0.7, Math.min(1.4, Number(opts.rate) || 1));
+    u.pitch = 1;
     speechSynthesis.speak(u);
     return u;
   }
@@ -158,5 +157,5 @@ window.OTTextToSpeech = (function () {
     } catch (_) {}
   }
 
-  return { VOICES, MAX_CHARS, synthesize, previewBrowser, stopBrowser, probeHealth, getProxy };
+  return { VOICES, MAX_CHARS, synthesize, previewBrowser, stopBrowser, probeHealth, getProxy, hasBrowserVi };
 })();

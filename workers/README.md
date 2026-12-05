@@ -253,3 +253,27 @@ Người dùng → onetool.vn (GitHub Pages: HTML/JS)
                 ├─ TikTok Download → Cloudflare Worker → TikTok CDN
                 └─ Góp ý           → FormSubmit → Gmail
 ```
+
+## Giọng đọc (POST /tts), cập nhật 05/12/2026
+
+Worker thử lần lượt 3 nguồn giọng, nguồn sau chỉ dùng khi nguồn trước lỗi:
+
+1. **Google Cloud Text-to-Speech, Chirp 3 HD** (`vi-VN-Chirp3-HD-Kore`, …): chất lượng tốt nhất, trả MP3, chỉnh được tốc độ. Cần secret `GOOGLE_TTS_API_KEY`.
+2. **Gemini TTS** (dùng `GEMINI_API_KEY` sẵn có): giọng tự nhiên, trả WAV, không chỉnh được tốc độ trong file.
+3. **Giọng dự phòng cơ bản**: chỉ 1 giọng. Trang sẽ báo người dùng biết.
+
+Bật Google Cloud TTS:
+
+1. Google Cloud Console → chọn project → bật Billing → bật **Cloud Text-to-Speech API**.
+2. APIs & Services → Credentials → Create API key → giới hạn key chỉ cho *Cloud Text-to-Speech API*.
+3. Đặt cảnh báo ngân sách (Budget alert) để không bị trừ tiền bất ngờ.
+4. Lưu key vào worker rồi deploy:
+
+```
+cd workers
+npx wrangler login
+npx wrangler secret put GOOGLE_TTS_API_KEY
+npx wrangler deploy
+```
+
+Kiểm tra: gọi `/tts` từ trang onetool.vn và xem `meta.provider` (`google-cloud` / `gemini` / `basic`) và `meta.skipped` (nguồn nào lỗi, vì sao).

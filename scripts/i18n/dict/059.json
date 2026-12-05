@@ -1,0 +1,11 @@
+{
+ "Tải": "Download",
+ "· giọng dự phòng": "· backup voice",
+ "Đã đổi giọng/tốc độ. Bấm Tạo file âm thanh lại để áp dụng vào file tải về.": "Voice or speed changed. Click Create audio file again to apply it to the download.",
+ "Máy bạn chưa có giọng tiếng Việt, đang tạo bằng giọng chuẩn trên server…": "Your device has no Vietnamese voice, so we are creating it with a server voice…",
+ "Đang nghe thử bằng giọng tiếng Việt của máy (chất lượng tùy máy). Bấm Tạo file âm thanh để nghe giọng đã chọn.": "Previewing with your device's Vietnamese voice (quality varies). Click Create audio file to hear the voice you picked.",
+ "Đang tạo giọng đọc cho đoạn dài, có thể mất 20–60 giây…": "Creating audio for a long text. This can take 20–60 seconds…",
+ "Giọng chính đang quá tải nên đã dùng giọng dự phòng (1 giọng, không đổi được giọng). Thử lại sau ít phút để có giọng đã chọn.": "The main voices are busy, so a backup voice was used (one voice only, no voice choice). Try again in a few minutes to get the voice you picked.",
+ "Đã tạo file giọng": "Created audio with voice",
+ ". Nghe bên phải hoặc tải về.": ". Listen on the right or download it."
+}
