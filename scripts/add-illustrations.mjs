@@ -30,7 +30,7 @@ const TOOL_OVERRIDE = {
 const BLOG = {
   "anh-sang-pdf": "pdf", "cach-tinh-luong-net-2026": "utility", "chuyen-giong-noi-thanh-van-ban": "ai",
   "ghep-pdf-khong-can-phan-mem": "pdf", "heic-sang-jpg-iphone": "image", "ky-pdf-online": "pdf",
-  "nen-pdf-gui-zalo": "pdf", "pdf-sang-word-online": "pdf", "tai-tiktok-khong-logo": "media",
+  "nen-pdf-gui-zalo": "pdf", "pdf-sang-word-online": "pdf",
   "tao-ma-vietqr": "utility", "video-sang-mp3": "media", "xoa-nen-anh-shopee": "image"
 };
 

@@ -32,7 +32,7 @@ const NUM = ["01", "02", "03", "04", "05", "06", "07", "08"];
 const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const tone = (t) => TONE[t.cat] || "ai";
 
-const top = ["pdf-to-word", "remove-background", "audio-to-text", "pdf-merge", "tiktok-download"].map(bySlug).filter(Boolean);
+const top = ["pdf-to-word", "remove-background", "audio-to-text", "pdf-merge"].map(bySlug).filter(Boolean);
 const popular = ["heic-convert", "vietqr", "image-compress"].map(bySlug).filter(Boolean);
 
 const SEARCH_ICON = '<svg class="ed-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';

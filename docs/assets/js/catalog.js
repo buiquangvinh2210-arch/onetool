@@ -82,8 +82,6 @@ window.OTCatalog = {
     }
   ],
   tools: [
-    /* Media — TikTok đầu hàng Media trên trang chủ */
-    { slug: "tiktok-download", name: "Tải video TikTok không logo", desc: "Dán link → tải MP4 HD không dính logo / watermark TikTok.", icon: "🎵", cat: "media", featured: false, rank: 99, unlisted: true },
     { slug: "video-to-mp3", name: "Video sang MP3", desc: "Tách tiếng từ MP4, MOV, MKV thành MP3 192kbps — chạy trên trình duyệt.", icon: "🎧", cat: "media", featured: true, rank: 2 },
     { slug: "video-convert", name: "Nén video online", desc: "Nén MP4, đổi WebM hoặc tách MP3 — chạy trên trình duyệt.", icon: "🎬", cat: "media", featured: true, rank: 3 },
     { slug: "video-trim", name: "Cắt video online", desc: "Chọn đoạn start–end, xem trước rồi cắt — nhanh trên máy bạn.", icon: "✂️", cat: "media", rank: 4 },
@@ -202,10 +200,6 @@ window.OTCatalog = {
     "image-batch": {
       title: "Nén resize nhiều ảnh cùng lúc — batch online | OneTool",
       desc: "Xử lý hàng loạt ảnh: convert, resize, nén nhiều file một lần. Miễn phí trên trình duyệt."
-    },
-    "tiktok-download": {
-      title: "Tải video TikTok không logo miễn phí — MP4 HD | OneTool",
-      desc: "Tải TikTok không watermark từ link → MP4 HD hoặc MP3. Nhanh, miễn phí. Chỉ dùng khi bạn có quyền nội dung."
     },
     "audio-to-text": {
       title: "Chuyển giọng nói thành văn bản tiếng Việt | OneTool",
@@ -444,8 +438,8 @@ window.OTCatalog = {
       desc: "UUID v4, hash SHA-256, slugify tiếng Việt, Unix timestamp online — miễn phí, không đăng ký."
     },
     "blog-index": {
-      title: "Blog OneTool — Hướng dẫn PDF, ảnh, TikTok, VietQR, tính lương",
-      desc: "Hướng dẫn tính lương Net 2026, PDF sang Word, HEIC sang JPG, tải TikTok không logo, video sang MP3, VietQR, ký PDF, xóa nền — tool online miễn phí."
+      title: "Blog OneTool — Hướng dẫn PDF, ảnh, VietQR, tính lương",
+      desc: "Hướng dẫn tính lương Net 2026, PDF sang Word, HEIC sang JPG, video sang MP3, VietQR, ký PDF, xóa nền — tool online miễn phí."
     }
   },
 
@@ -754,46 +748,6 @@ window.OTCatalog = {
           list: [
             { title: "Shop online", text: "đưa ảnh về cùng kích thước và WebP trước khi đăng." },
             { title: "Ảnh sự kiện", text: "nén hàng loạt để gửi khách nhanh." }
-          ]
-        }
-      ]
-    },
-    "tiktok-download": {
-      keywords: "tải tiktok không logo, tải video tiktok không watermark, tiktok download hd, tải mp4 tiktok miễn phí",
-      howto: [
-        "Mở TikTok → Chia sẻ → Sao chép liên kết.",
-        "Dán link vào OneTool và bấm Lấy video.",
-        "Chọn MP4 HD · Không logo để tải về máy."
-      ],
-      faqs: [
-        {
-          q: "Tải TikTok không logo có miễn phí không?",
-          a: "Có. Dán link công khai để lấy **MP4 HD không watermark** hoặc MP3 — chỉ dùng khi bạn có quyền với nội dung."
-        },
-        {
-          q: "Video riêng tư tải được không?",
-          a: "Không. Chỉ hỗ trợ link công khai còn hiệu lực (tiktok.com, vt.tiktok.com, vm.tiktok.com)."
-        }
-      ],
-      sections: [
-        {
-          title: "Tải TikTok không logo là gì?",
-          paras: [
-            "**Tải TikTok không logo** lấy file MP4 từ link công khai cho nội dung bạn sở hữu hoặc được phép sử dụng. Có thể tải MP3 hoặc ảnh slideshow; hãy tôn trọng bản quyền và điều khoản của TikTok."
-          ]
-        },
-        {
-          title: "Cách tải video TikTok không logo",
-          paras: [
-            "Sao chép liên kết video → dán vào ô Link → bấm **Lấy video** → chọn **MP4 HD · Không logo**. Hỗ trợ tiktok.com, vt.tiktok.com và vm.tiktok.com."
-          ]
-        },
-        {
-          title: "Lưu ý khi tải TikTok",
-          list: [
-            { title: "Quyền sử dụng", text: "chỉ tải nội dung bạn có quyền (video của bạn / được phép)." },
-            { title: "Video riêng tư", text: "link private hoặc hết hạn có thể không lấy được." },
-            { title: "Xử lý đám mây", text: "tool gửi link tới dịch vụ để lấy file — không lưu video lâu dài trên OneTool." }
           ]
         }
       ]
@@ -2933,7 +2887,7 @@ window.OTCatalog = {
     database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
   };
   const BY_SLUG = {
-    "tiktok-download": "download", "video-to-mp3": "music", "video-convert": "video", "video-trim": "scissors", "video-to-gif": "film",
+    "video-to-mp3": "music", "video-convert": "video", "video-trim": "scissors", "video-to-gif": "film",
     "audio-to-text": "mic", "subtitle-srt": "captions", "text-to-speech": "volume", "ai-summarize": "sparkles",
     "pdf-to-word": "fileText", "pdf-merge": "layers", "pdf-compress": "shrink", "pdf-to-excel": "table", "office-to-pdf": "file",
     "image-to-pdf": "images", "pdf-to-image": "image", "image-pdf": "swap", "pdf-lock": "lock", "pdf-sign": "pen",

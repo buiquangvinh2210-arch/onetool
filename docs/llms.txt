@@ -3,7 +3,7 @@
 > OneTool (onetool.vn) là bộ công cụ online miễn phí bằng tiếng Việt: xử lý PDF, ảnh, video/audio, chuyển đổi dữ liệu, tiện ích tài chính – lịch âm và công cụ lập trình. Không cần đăng ký, không watermark.
 
 - Công cụ PDF và ảnh xử lý ngay trên trình duyệt, file không rời máy người dùng.
-- Một số công cụ Media/AI (video/audio sang văn bản, tóm tắt AI, tải TikTok) dùng máy chủ xử lý có kiểm soát.
+- Một số công cụ Media/AI (video/audio sang văn bản, đọc văn bản, tóm tắt AI) dùng máy chủ xử lý có kiểm soát.
 - Giao diện và hướng dẫn hoàn toàn bằng tiếng Việt; hoạt động trên máy tính và điện thoại.
 - Liên hệ: onetools27@gmail.com
 
@@ -17,7 +17,7 @@
 
 ## Công cụ Media
 
-- [Tất cả: Công cụ Media](https://onetool.vn/cong-cu-media.html): TikTok, video sang MP3, nén / cắt video
+- [Tất cả: Công cụ Media](https://onetool.vn/cong-cu-media.html): video sang MP3, nén / cắt video
 - [Video sang MP3](https://onetool.vn/cong-cu-media/video-to-mp3.html): Tách tiếng từ MP4, MOV, MKV thành MP3 192kbps — chạy trên trình duyệt.
 - [Nén video online](https://onetool.vn/cong-cu-media/video-convert.html): Nén MP4, đổi WebM hoặc tách MP3 — chạy trên trình duyệt.
 - [Cắt video online](https://onetool.vn/cong-cu-media/video-trim.html): Chọn đoạn start–end, xem trước rồi cắt — nhanh trên máy bạn.

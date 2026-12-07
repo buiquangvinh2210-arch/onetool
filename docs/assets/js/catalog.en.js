@@ -83,8 +83,6 @@ window.OTCatalog = {
     }
   ],
   tools: [
-    /* Media — TikTok đầu hàng Media trên trang chủ */
-    { slug: "tiktok-download", name: "TikTok Downloader (No Watermark)", desc: "Paste a link → download HD MP4 without the TikTok logo / watermark.", icon: "🎵", cat: "media", featured: false, rank: 99, unlisted: true },
     { slug: "video-to-mp3", name: "Video to MP3", desc: "Extract audio from MP4, MOV or MKV as 192 kbps MP3 — runs in your browser.", icon: "🎧", cat: "media", featured: true, rank: 2 },
     { slug: "video-convert", name: "Compress Video Online", desc: "Compress MP4, convert to WebM or extract MP3 — runs in your browser.", icon: "🎬", cat: "media", featured: true, rank: 3 },
     { slug: "video-trim", name: "Trim Video Online", desc: "Pick a start–end range, preview it, then cut — fast, on your device.", icon: "✂️", cat: "media", rank: 4 },
@@ -203,10 +201,6 @@ window.OTCatalog = {
     "image-batch": {
       title: "Batch Compress & Resize Images Online | OneTool",
       desc: "Batch image processing: convert, resize and compress many files at once. Free in your browser."
-    },
-    "tiktok-download": {
-      title: "TikTok Downloader Without Watermark — Free HD MP4 | OneTool",
-      desc: "Download TikTok without watermark from a link → HD MP4 or MP3. Fast and free. Only for content you have rights to."
     },
     "audio-to-text": {
       title: "Speech to Text Online Free — Transcribe Audio | OneTool",
@@ -445,8 +439,8 @@ window.OTCatalog = {
       desc: "UUID v4 generator, SHA-256 hash, slugify text, Unix timestamp converter online — free, no sign-up."
     },
     "blog-index": {
-      title: "OneTool Blog — Guides for PDF, Images, TikTok, VietQR & Salary",
-      desc: "Guides: net salary in Vietnam 2026, PDF to Word, HEIC to JPG, TikTok without watermark, video to MP3, VietQR, sign PDF, remove background — free online tools."
+      title: "OneTool Blog — Guides to PDF, images, VietQR and salary",
+      desc: "Guides to 2026 net salary, PDF to Word, HEIC to JPG, video to MP3, VietQR, signing PDFs and background removal — free online tools."
     }
   },
 
@@ -755,46 +749,6 @@ window.OTCatalog = {
           list: [
             { title: "Shop online", text: "bring images to the same size and WebP before posting." },
             { title: "Event photos", text: "bulk-compress them to send to clients quickly." }
-          ]
-        }
-      ]
-    },
-    "tiktok-download": {
-      keywords: "tiktok downloader no watermark, download tiktok video without watermark, tiktok download hd, free tiktok mp4 download",
-      howto: [
-        "Open TikTok → Share → Copy link.",
-        "Paste the link into OneTool and click Get video.",
-        "Choose HD MP4 · No watermark to download it."
-      ],
-      faqs: [
-        {
-          q: "Is the TikTok downloader free?",
-          a: "Yes. Paste a public link to get an **HD MP4 without watermark** or MP3 — only for content you have the rights to."
-        },
-        {
-          q: "Can I download private videos?",
-          a: "No. Only valid public links are supported (tiktok.com, vt.tiktok.com, vm.tiktok.com)."
-        }
-      ],
-      sections: [
-        {
-          title: "What is a TikTok downloader without watermark?",
-          paras: [
-            "**TikTok Downloader (no watermark)** gets the MP4 file from a public link for content you own or are allowed to use. You can also download MP3 or slideshow images; please respect copyright and TikTok's terms."
-          ]
-        },
-        {
-          title: "How to download TikTok videos without the watermark",
-          paras: [
-            "Copy the video link → paste it into the Link box → click **Get video** → choose **HD MP4 · No watermark**. Supports tiktok.com, vt.tiktok.com and vm.tiktok.com."
-          ]
-        },
-        {
-          title: "Things to know",
-          list: [
-            { title: "Usage rights", text: "only download content you have rights to (your own videos or with permission)." },
-            { title: "Private videos", text: "private or expired links may not work." },
-            { title: "Cloud processing", text: "the tool sends the link to a service to fetch the file — videos are never stored long-term on OneTool." }
           ]
         }
       ]
@@ -2934,7 +2888,7 @@ window.OTCatalog = {
     database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
   };
   const BY_SLUG = {
-    "tiktok-download": "download", "video-to-mp3": "music", "video-convert": "video", "video-trim": "scissors", "video-to-gif": "film",
+    "video-to-mp3": "music", "video-convert": "video", "video-trim": "scissors", "video-to-gif": "film",
     "audio-to-text": "mic", "subtitle-srt": "captions", "text-to-speech": "volume", "ai-summarize": "sparkles",
     "pdf-to-word": "fileText", "pdf-merge": "layers", "pdf-compress": "shrink", "pdf-to-excel": "table", "office-to-pdf": "file",
     "image-to-pdf": "images", "pdf-to-image": "image", "image-pdf": "swap", "pdf-lock": "lock", "pdf-sign": "pen",

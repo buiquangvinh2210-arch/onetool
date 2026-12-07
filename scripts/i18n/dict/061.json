@@ -1,0 +1,14 @@
+{
+ "Hầu hết công cụ PDF, ảnh, đơn vị và tiện ích xử lý ngay trên trình duyệt — file không gửi lên server của chúng tôi. Một số công cụ Media/AI (Audio→Text, Đọc văn bản, Tóm tắt AI) cần gửi dữ liệu tạm tới dịch vụ đám mây để xử lý, rồi trả kết quả; chúng tôi không dùng nội dung đó để huấn luyện hay lưu lâu dài.": "Most PDF, image, unit and utility tools run right in your browser — files are not sent to our server. Some Media/AI tools (Audio→Text, Text to Speech, AI Summary) send data temporarily to a cloud service for processing and return the result; we do not use that content for training or keep it long term.",
+ "Hướng dẫn tính lương Net 2026, PDF sang Word, HEIC sang JPG, video sang MP3, VietQR, ký PDF, xóa nền — tool online miễn phí.": "Guides to 2026 net salary, PDF to Word, HEIC to JPG, video to MP3, VietQR, signing PDFs and background removal — free online tools.",
+ "Blog OneTool — Hướng dẫn PDF, ảnh, VietQR, tính lương": "OneTool Blog — Guides to PDF, images, VietQR and salary",
+ "Lịch âm 2026, xem ngày tốt, văn khấn mùng 1 và rằm, tính lương Net 2026, PDF sang Word, HEIC sang JPG, VietQR — hướng dẫn ngắn, tool miễn phí.": "Lunar calendar 2026, auspicious days, prayers for the 1st and 15th, 2026 net salary, PDF to Word, HEIC to JPG, VietQR — short guides, free tools.",
+ "Hướng dẫn ngắn cho tool hay tìm: tính lương, PDF sang Word, HEIC, VietQR — mở trang là dùng.": "Short guides for popular tools: salary, PDF to Word, HEIC, VietQR — open the page and start.",
+ "<0>Đọc văn bản thành giọng nói</0> — tạo giọng đọc": "<0>Text to Speech</0> — creates the voice",
+ "xóa nền AI, nén video, chuyển audio thành văn bản, đọc văn bản thành giọng nói, và chuyển Excel sang CSV/JSON.": "AI background removal, video compression, audio to text, text to speech, and Excel to CSV/JSON.",
+ "3. Hành vi không được phép": "3. Prohibited conduct",
+ "4. Tính sẵn sàng": "4. Availability",
+ "5. Báo cáo bản quyền": "5. Copyright reports",
+ "6. Liên hệ": "6. Contact",
+ "PDF sang Word, HEIC, VietQR, lịch âm — đọc nhanh rồi mở tool miễn phí.": "PDF to Word, HEIC, VietQR, lunar calendar — read quickly, then open the free tool."
+}

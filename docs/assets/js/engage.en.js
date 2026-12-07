@@ -255,7 +255,6 @@
     "image-convert": ["image-compress", "image-to-pdf", "image-crop"],
     "image-blur": ["image-compress", "image-to-pdf"],
     "pdf-to-image": ["image-compress", "image-ocr", "image-crop"],
-    "tiktok-download": ["video-to-mp3", "video-trim", "subtitle-srt"],
     "video-trim": ["video-to-mp3", "subtitle-srt", "video-to-gif"],
     "video-convert": ["video-trim", "subtitle-srt", "video-to-mp3"],
     "video-to-mp3": ["audio-to-text", "subtitle-srt"],
