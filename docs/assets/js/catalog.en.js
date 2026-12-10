@@ -204,7 +204,7 @@ window.OTCatalog = {
     },
     "audio-to-text": {
       title: "Speech to Text Online Free — Transcribe Audio | OneTool",
-      desc: "Audio to text from MP3/WAV/MP4 — export TXT and SRT. Free, no app to install."
+      desc: "Turn voice recordings, MP3 and video into Vietnamese text with diacritics — download TXT or SRT subtitles. Up to 2 hours, free, no sign-up."
     },
     "subtitle-srt": {
       title: "Free Online SRT Subtitle Generator — Video & MP3 | OneTool",
@@ -754,41 +754,93 @@ window.OTCatalog = {
       ]
     },
     "audio-to-text": {
-      keywords: "speech to text, audio to text, transcribe audio online, mp3 to text, free srt subtitles, vietnamese speech to text",
+      keywords: "speech to text vietnamese, audio to text vietnamese, speech to text, mp3 to text, voice recording to text, transcribe audio, free srt subtitles",
       howto: [
-        "Drop an MP3, WAV or M4A file, or an MP4/MOV video.",
-        "Choose the language (or auto-detect), then click Transcribe.",
-        "Copy the text, or download TXT or SRT subtitles."
+        "Drop a recording (MP3, WAV, M4A, OGG) or a video (MP4, MOV, MKV), up to ~512MB and ~2 hours.",
+        "Choose Vietnamese as the language (better than Auto detect) and click Transcribe.",
+        "Wait for the progress bar to finish — long files are processed in 2-minute parts.",
+        "Check names and numbers, then copy, download TXT or download SRT subtitles."
       ],
       faqs: [
         {
-          q: "Is Audio to Text free?",
-          a: "Yes. Convert speech to text from MP3/WAV/MP4 and export **TXT** and **SRT** subtitles."
+          q: "Is speech to text free?",
+          a: "Yes, it is free and needs no sign-up. Upload a recording or video and get Vietnamese text back to copy, download as **TXT** or as **SRT** subtitles."
         },
         {
-          q: "Are files stored on a server?",
-          a: "Files are processed temporarily in the cloud for speech recognition — no OneTool account needed."
+          q: "Are my recordings stored on a server?",
+          a: "No. Your browser extracts the audio and sends it **temporarily** to the speech recognition service, which returns the text. OneTool does not store your files or text."
+        },
+        {
+          q: "How long can a file be?",
+          a: "Up to about **512MB** and **2 hours** per run. For longer files, split them with [Trim video](cong-cu-media/video-trim.html) and run each part."
+        },
+        {
+          q: "Can it tell speakers apart?",
+          a: "Not yet. The result is continuous text (TXT) or timed subtitles (SRT), without speaker names. For meeting minutes, add the speaker names when you review."
+        },
+        {
+          q: "How accurate is it?",
+          a: "With clear voices and little noise, most words come out right with basic punctuation. Names, phone numbers, technical terms and overlapping speech are where errors happen — review before you use it."
+        },
+        {
+          q: "Does it work for English?",
+          a: "Yes. Choose **English**, or **Auto detect** when the file mixes languages. For Vietnamese-only files, choosing Vietnamese gives steadier results."
         }
       ],
       sections: [
         {
-          title: "What is Audio to Text?",
+          title: "What is Vietnamese speech to text?",
           paras: [
-            "**Audio to Text** turns speech from a recording or video into text. OneTool recognizes **Vietnamese, English and more**, and exports **TXT** for editing and **SRT** for subtitles."
+            "It is an **automatic transcription** tool: give it a recording or video and OneTool returns **Vietnamese text with diacritics**. Copy it right away, download **TXT** to edit, or download **SRT** (with timestamps) to add subtitles to a video.",
+            "It uses the **Whisper large-v3** speech recognition model (a backup model takes over when the server is busy). No app to install, no account needed."
           ]
         },
         {
-          title: "How to convert speech to text",
-          paras: [
-            "Drop an MP3, WAV, M4A or MP4, choose the spoken **language**, and click **Transcribe**. When it's done, copy the text or download TXT / SRT. The file is processed temporarily in the cloud for speech recognition."
-          ]
-        },
-        {
-          title: "What to do with a transcript",
+          title: "Formats and limits",
           list: [
-            { title: "Video subtitles", text: "add the SRT to CapCut, Premiere or YouTube." },
-            { title: "Meeting notes", text: "fix typos, then share with your team." },
-            { title: "Podcasts / interviews", text: "pull quotes and write articles from the transcript." }
+            { title: "Audio:", text: "MP3, WAV, M4A, OGG, WEBM — including phone voice recordings." },
+            { title: "Video:", text: "MP4, MOV, MKV, M4V — the browser extracts the audio, so no need to convert to MP3 first." },
+            { title: "Data size:", text: "up to about **512MB** per file." },
+            { title: "Length:", text: "up to about **2 hours** per run. Files over ~100 seconds are split into 2-minute parts (overlapping a few seconds so no sentence is lost) and joined back." },
+            { title: "Language:", text: "Vietnamese, English, or Auto detect." },
+            { title: "Output:", text: "copy the text, download **TXT**, download **SRT**." }
+          ]
+        },
+        {
+          title: "How is your file handled?",
+          paras: [
+            "Your browser reads the file on your device, extracts only the audio and converts it to 16kHz mono WAV — **the video picture is never sent**. That audio goes temporarily to the speech recognition server; the text comes back and shows on the page.",
+            "OneTool does not store your recordings, videos or results. When you close the page the result is gone too — download TXT/SRT if you want to keep it."
+          ]
+        },
+        {
+          title: "What is it for?",
+          list: [
+            { title: "Meeting minutes:", text: "record a Zoom, Google Meet or Teams call, or an in-person meeting on your phone, turn it into text and edit it into minutes. Then use [AI Summary](cong-cu-media/ai-summarize.html) to pull out the key points." },
+            { title: "Lectures and seminars:", text: "students record a class and get text to review and find the part they need." },
+            { title: "Interviews and podcasts:", text: "reporters and creators grab quotes quickly instead of replaying the whole session." },
+            { title: "Video subtitles:", text: "download the SRT and drop it into CapCut, Premiere or YouTube Studio. If you only need subtitles, use [SRT subtitle maker](cong-cu-media/subtitle-srt.html)." },
+            { title: "Voice notes:", text: "speak your ideas into your phone and turn them into text to paste into a document." }
+          ]
+        },
+        {
+          title: "Tips for a more accurate transcript",
+          list: [
+            { title: "Record close to the speaker:", text: "put the phone in the middle of the table, away from fans, air conditioners and street noise." },
+            { title: "Pick the right language:", text: "choose Vietnamese for Vietnamese files; Auto detect sometimes misjudges the opening." },
+            { title: "Avoid talking over each other:", text: "when several people speak at once, sentences get cut or lost." },
+            { title: "Keep background music low:", text: "for videos with loud music, use the original recording without music if you have it." },
+            { title: "Re-check the tricky parts:", text: "names of people and companies, amounts, phone numbers, and English words mixed in." }
+          ]
+        },
+        {
+          title: "Common errors and fixes",
+          list: [
+            { title: "\"Recognition quota used up\":", text: "the server limits audio minutes per hour. Wait 30–60 minutes, or use a shorter file." },
+            { title: "\"Server is rate limiting\":", text: "the tool waits and retries on its own; if it still fails, wait 1–2 minutes and click Transcribe again." },
+            { title: "\"Could not extract audio from video\":", text: "use an up-to-date Chrome or Edge, or convert the video to MP3 with [Video to MP3](cong-cu-media/video-to-mp3.html) and try again." },
+            { title: "File too large:", text: "compress the video or extract MP3 first — an MP3 is much smaller than the video." },
+            { title: "Odd lines during silence:", text: "parts with only music or long silence sometimes produce text that was never said — delete it when you review." }
           ]
         }
       ]

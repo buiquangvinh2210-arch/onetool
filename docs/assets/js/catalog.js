@@ -203,7 +203,7 @@ window.OTCatalog = {
     },
     "audio-to-text": {
       title: "Chuyển giọng nói thành văn bản tiếng Việt | OneTool",
-      desc: "Audio to text tiếng Việt từ MP3/WAV/MP4 — xuất TXT và SRT. Miễn phí, không cần cài app."
+      desc: "Chuyển file ghi âm, MP3, video thành văn bản tiếng Việt có dấu — tải TXT hoặc phụ đề SRT. Tối đa 2 giờ, miễn phí, không cần đăng ký."
     },
     "subtitle-srt": {
       title: "Tạo phụ đề SRT online miễn phí — video/MP3 | OneTool",
@@ -753,41 +753,93 @@ window.OTCatalog = {
       ]
     },
     "audio-to-text": {
-      keywords: "chuyển giọng nói thành văn bản, audio to text tiếng việt, speech to text, chuyển mp3 thành chữ, phụ đề srt miễn phí",
+      keywords: "chuyển giọng nói thành văn bản, audio to text tiếng việt, speech to text, chuyển mp3 thành chữ, chuyển file ghi âm thành văn bản, gỡ băng ghi âm, phụ đề srt miễn phí",
       howto: [
-        "Thả file MP3, WAV, M4A hoặc video MP4/MOV.",
-        "Chọn tiếng Việt (hoặc tự nhận diện) rồi bấm Nhận dạng.",
-        "Sao chép văn bản, tải TXT hoặc phụ đề SRT."
+        "Thả file ghi âm (MP3, WAV, M4A, OGG) hoặc video (MP4, MOV, MKV), tối đa ~512MB và ~2 giờ.",
+        "Chọn ngôn ngữ Tiếng Việt (nên chọn đúng thay vì Tự nhận diện) rồi bấm Nhận dạng.",
+        "Đợi thanh tiến trình chạy xong — file dài được chia thành từng đoạn 2 phút.",
+        "Đọc lại tên riêng và con số, rồi sao chép, tải TXT hoặc tải phụ đề SRT."
       ],
       faqs: [
         {
-          q: "Audio to Text tiếng Việt có miễn phí không?",
-          a: "Có. Chuyển giọng nói thành văn bản từ MP3/WAV/MP4, xuất **TXT** và phụ đề **SRT**."
+          q: "Chuyển giọng nói thành văn bản có miễn phí không?",
+          a: "Có, miễn phí và không cần đăng ký. Bạn tải lên file ghi âm hoặc video, nhận lại văn bản tiếng Việt để sao chép, tải **TXT** hoặc phụ đề **SRT**."
         },
         {
-          q: "File có bị lưu trên server không?",
-          a: "File được xử lý đám mây tạm thời để nhận diện giọng nói — không cần tạo tài khoản OneTool để dùng."
+          q: "File ghi âm có bị lưu trên server không?",
+          a: "Không. Trình duyệt tách phần âm thanh, gửi **tạm thời** tới dịch vụ nhận dạng giọng nói rồi trả chữ về. OneTool không lưu file hay văn bản của bạn."
+        },
+        {
+          q: "File dài tối đa bao nhiêu?",
+          a: "Tối đa khoảng **512MB** và **2 giờ** mỗi lần. File dài hơn hãy cắt thành nhiều phần bằng [Cắt video](cong-cu-media/video-trim.html) rồi chạy lần lượt."
+        },
+        {
+          q: "Có tách được từng người nói không?",
+          a: "Chưa. Kết quả là một đoạn văn liền mạch (TXT) hoặc phụ đề theo mốc thời gian (SRT), không ghi tên người nói. Với biên bản họp, bạn thêm tên người nói khi đọc lại."
+        },
+        {
+          q: "Nhận dạng có chính xác không?",
+          a: "Với giọng rõ, ít tạp âm, phần lớn câu chữ đúng và có dấu câu cơ bản. Tên riêng, số điện thoại, thuật ngữ chuyên ngành và đoạn nói chồng lên nhau là chỗ hay sai — nên đọc lại trước khi dùng."
+        },
+        {
+          q: "Dùng cho tiếng Anh được không?",
+          a: "Được. Chọn **English**, hoặc **Tự nhận diện** khi file có nhiều ngôn ngữ. Với file chỉ có tiếng Việt, chọn đúng Tiếng Việt sẽ cho kết quả ổn định hơn."
         }
       ],
       sections: [
         {
-          title: "Audio to Text tiếng Việt là gì?",
+          title: "Chuyển giọng nói thành văn bản tiếng Việt là gì?",
           paras: [
-            "**Audio to Text** chuyển giọng nói thành văn bản từ file ghi âm hoặc video. OneTool nhận diện **tiếng Việt**, xuất **TXT** để sửa bài và **SRT** để gắn phụ đề."
+            "Đây là công cụ **gỡ băng tự động**: bạn đưa vào file ghi âm hoặc video, OneTool nghe và trả về **văn bản tiếng Việt có dấu**. Bạn sao chép ngay, tải **TXT** để sửa bài, hoặc tải **SRT** (có mốc thời gian) để gắn phụ đề cho video.",
+            "Công cụ dùng mô hình nhận dạng giọng nói **Whisper large-v3** (khi máy chủ bận sẽ chuyển sang mô hình dự phòng). Không cần cài app, không cần tài khoản."
           ]
         },
         {
-          title: "Cách chuyển giọng nói thành văn bản",
-          paras: [
-            "Thả MP3, WAV, M4A hoặc MP4, chọn ngôn ngữ **Tiếng Việt**, bấm **Nhận dạng**. Khi xong, sao chép nội dung hoặc tải TXT / SRT. File được xử lý đám mây tạm thời để nhận diện giọng nói."
-          ]
-        },
-        {
-          title: "Dùng bản ghi để làm gì",
+          title: "Định dạng và giới hạn",
           list: [
-            { title: "Phụ đề video", text: "gắn SRT vào CapCut, Premiere hoặc YouTube." },
-            { title: "Biên bản họp", text: "sửa chính tả rồi gửi team." },
-            { title: "Podcast / phỏng vấn", text: "lấy quote và viết bài từ bản ghi." }
+            { title: "Âm thanh:", text: "MP3, WAV, M4A, OGG, WEBM — gồm file ghi âm từ điện thoại." },
+            { title: "Video:", text: "MP4, MOV, MKV, M4V — trình duyệt tự tách tiếng, không cần đổi sang MP3 trước." },
+            { title: "Dung lượng:", text: "tối đa khoảng **512MB** mỗi file." },
+            { title: "Độ dài:", text: "tối đa khoảng **2 giờ** mỗi lần. File trên ~100 giây được chia thành đoạn 2 phút (chồng nhau vài giây để không mất câu) rồi ghép lại." },
+            { title: "Ngôn ngữ:", text: "Tiếng Việt, English, hoặc Tự nhận diện." },
+            { title: "Kết quả:", text: "sao chép văn bản, tải **TXT**, tải **SRT**." }
+          ]
+        },
+        {
+          title: "File của bạn được xử lý thế nào?",
+          paras: [
+            "Trình duyệt đọc file trên máy bạn, tách riêng phần âm thanh và chuyển thành WAV 16kHz một kênh — **hình ảnh video không bị gửi đi**. Phần âm thanh này được gửi tạm thời tới máy chủ nhận dạng giọng nói; chữ trả về hiển thị ngay trên trang.",
+            "OneTool không lưu file ghi âm, video hay văn bản kết quả. Khi đóng trang, kết quả cũng mất — hãy tải TXT/SRT nếu cần giữ lại."
+          ]
+        },
+        {
+          title: "Dùng để làm gì?",
+          list: [
+            { title: "Biên bản họp:", text: "ghi âm cuộc họp Zoom, Google Meet, Teams hoặc họp trực tiếp bằng điện thoại, chuyển thành chữ rồi sửa lại thành biên bản. Dùng tiếp [Tóm tắt AI](cong-cu-media/ai-summarize.html) để rút ra ý chính." },
+            { title: "Bài giảng, hội thảo:", text: "sinh viên ghi âm buổi học, lấy văn bản để ôn tập và tìm lại đoạn cần nghe." },
+            { title: "Phỏng vấn, podcast:", text: "phóng viên, người làm nội dung lấy trích dẫn nhanh thay vì nghe lại cả buổi." },
+            { title: "Phụ đề video:", text: "tải SRT rồi kéo vào CapCut, Premiere hoặc YouTube Studio. Nếu chỉ cần phụ đề, dùng [Tạo phụ đề SRT](cong-cu-media/subtitle-srt.html)." },
+            { title: "Ghi chú bằng giọng nói:", text: "đọc ý tưởng vào điện thoại, chuyển thành chữ để dán vào tài liệu." }
+          ]
+        },
+        {
+          title: "Mẹo để bản ghi chính xác hơn",
+          list: [
+            { title: "Ghi âm gần người nói:", text: "đặt điện thoại giữa bàn họp, tránh quạt, điều hòa, đường phố." },
+            { title: "Chọn đúng ngôn ngữ:", text: "file tiếng Việt thì chọn Tiếng Việt; Tự nhận diện đôi khi nhầm ở đoạn đầu." },
+            { title: "Hạn chế nói chồng:", text: "khi nhiều người nói cùng lúc, câu dễ bị cắt hoặc mất." },
+            { title: "Nhạc nền nhỏ:", text: "video có nhạc to nên dùng bản gốc chưa ghép nhạc nếu có." },
+            { title: "Đọc lại chỗ dễ sai:", text: "tên người, tên công ty, số tiền, số điện thoại, từ tiếng Anh xen giữa." }
+          ]
+        },
+        {
+          title: "Lỗi hay gặp và cách xử lý",
+          list: [
+            { title: "\"Đã hết hạn mức nhận dạng\":", text: "máy chủ giới hạn số phút âm thanh mỗi giờ. Đợi 30–60 phút, hoặc cắt file ngắn hơn." },
+            { title: "\"Máy chủ đang giới hạn tốc độ\":", text: "công cụ tự đợi và thử lại; nếu vẫn lỗi, đợi 1–2 phút rồi bấm Nhận dạng lại." },
+            { title: "\"Không tách được tiếng từ video\":", text: "dùng Chrome hoặc Edge bản mới, hoặc đổi video sang MP3 bằng [Video sang MP3](cong-cu-media/video-to-mp3.html) rồi thử lại." },
+            { title: "File quá lớn:", text: "nén video hoặc tách MP3 trước — file MP3 nhỏ hơn video rất nhiều." },
+            { title: "Có câu lạ ở đoạn im lặng:", text: "đoạn chỉ có nhạc hoặc im lặng lâu đôi khi ra chữ không có thật — xóa khi đọc lại." }
           ]
         }
       ]
