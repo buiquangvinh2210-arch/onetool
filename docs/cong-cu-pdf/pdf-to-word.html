@@ -538,7 +538,7 @@
 <div id="toastContainer" class="toast-container"></div>
 </div><!--/site-footer-->
 <script src="../assets/js/catalog.js?v=20261127b"></script>
-<script src="../assets/js/layout.js?v=20261127a"></script>
+<script src="../assets/js/layout.js?v=20261210a"></script>
 <script src="../assets/js/core.js?v=20261002a"></script>
 <script src="../assets/js/site.js?v=20261118i"></script>
 <script src="../assets/js/tools/pdf.js?v=20260822" defer></script>
@@ -580,6 +580,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!window.OTPdfToWord) throw new Error("Script chưa sẵn sàng — thử Ctrl+F5.");
 
       OT.setBusy(btn, true, "Đang chuyển…");
+      window.OTToolEvent && window.OTToolEvent("start");
       setProgress(6);
       OT.setStatus("Đang đọc PDF…");
 
@@ -627,12 +628,14 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       setProgress(100);
+      window.OTToolEvent && window.OTToolEvent("success", { pages: result.meta.pageCount, ocr_used: !!result.meta.ocrUsed });
       var note = "Xong — " + result.meta.pageCount + " trang đã sẵn sàng tải.";
       if (result.meta.ocrUsed) note = "Xong — đã nhận dạng bản scan · " + result.meta.pageCount + " trang.";
       if (result.meta.truncated) note += " (xử lý " + result.meta.pageCount + "/" + result.meta.totalPages + " trang đầu)";
       OT.setStatus(note, "ok");
       setTimeout(function () { setProgress(0); }, 400);
     } catch (e) {
+      window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
       OT.setStatus(e.message || "Không chuyển được — thử file khác hoặc chế độ nhận dạng khác.", "err");
       setProgress(0);
     } finally {

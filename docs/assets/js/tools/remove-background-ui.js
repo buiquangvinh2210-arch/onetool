@@ -207,6 +207,7 @@
       const empty = document.getElementById("resultEmpty");
       if (empty) empty.textContent = "Đang tách nền…";
       setProgress(15);
+      window.OTToolEvent && window.OTToolEvent("start");
 
       const r = await OTImage.removeBackground(file, {
         onProgress: (msg) => {
@@ -220,9 +221,11 @@
 
       showResultBlob(blob);
       setStatus("Xong · " + fmtBytes(blob.size), "ok");
+      window.OTToolEvent && window.OTToolEvent("success");
       setProgress(100);
       (window.showToast || (() => {}))("Đã xóa nền!", "success");
     } catch (e) {
+      window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
       setStatus(e.message || String(e), "err");
       if (!els.preview.querySelector(".rb-wait")) els.preview.innerHTML = waitMarkup();
       const empty = document.getElementById("resultEmpty");

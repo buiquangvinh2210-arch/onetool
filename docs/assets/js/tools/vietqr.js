@@ -168,6 +168,7 @@
     try {
       const payload = buildPayload();
       els.payload.value = payload;
+      window.OTToolEvent && window.OTToolEvent("start");
       lastBlob = await paintCard(payload);
       const url = URL.createObjectURL(lastBlob);
       els.preview.innerHTML = `<img alt="Mã VietQR" src="${url}" />`;
@@ -176,11 +177,13 @@
       els.copyBtn.disabled = false;
       els.downloadBtn.disabled = false;
       els.status.textContent = "Xong — quét thử bằng app ngân hàng trước khi in.";
+      window.OTToolEvent && window.OTToolEvent("success");
       els.status.className = "vqr-status is-ok";
       document.dispatchEvent(new CustomEvent("ot:result", {
         detail: { blob: lastBlob, fileName: "vietqr.png", title: "Mã VietQR chuyển khoản" }
       }));
     } catch (e) {
+      window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
       els.status.textContent = e.message || String(e);
       els.status.className = "vqr-status is-err";
     }

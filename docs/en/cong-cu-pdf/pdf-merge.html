@@ -517,7 +517,7 @@
 <div id="toastContainer" class="toast-container"></div>
 </div><!--/site-footer-->
 <script src="../../assets/js/catalog.en.js?v=20261127b"></script>
-<script src="../../assets/js/layout.en.js?v=20261127a"></script>
+<script src="../../assets/js/layout.en.js?v=20261210a"></script>
 <script src="../../assets/js/core.en.js?v=20261002a"></script>
 <script src="../../assets/js/site.en.js?v=20261118i"></script>
 <script src="../../assets/js/tools/pdf.en.js" defer=""></script>
@@ -535,12 +535,15 @@ document.getElementById("runBtn").onclick = async () => {
   try {
     if (files.length < 2) throw new Error("At least 2 PDFs are needed — click «+ Add PDF» to add more.");
     OT.setBusy(btn, true, "Merging…");
+    window.OTToolEvent && window.OTToolEvent("start", { files: files.length });
     OT.setProgress(18);
     OT.setStatus("Merging in the selected order…");
     const bytes = await OTPdf.merge(files);
     OT.setProgress(92);
     OT.showResult({ bytes, fileName: "merged.pdf", contentType: "application/pdf" });
+    window.OTToolEvent && window.OTToolEvent("success");
   } catch (e) {
+    window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
     OT.setStatus(e.message || "Error", "err");
   } finally {
     OT.setBusy(btn, false);

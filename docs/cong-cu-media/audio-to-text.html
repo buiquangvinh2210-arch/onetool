@@ -531,7 +531,7 @@
 <div id="toastContainer" class="toast-container"></div>
 </div><!--/site-footer-->
 <script src="../assets/js/catalog.js?v=20261210a"></script>
-<script src="../assets/js/layout.js?v=20261127a"></script>
+<script src="../assets/js/layout.js?v=20261210a"></script>
 <script src="../assets/js/core.js?v=20261002a"></script>
 <script src="../assets/js/site.js?v=20261118i"></script>
 <script src="../assets/js/ot-config.js" defer></script>
@@ -582,6 +582,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!window.OTAudioCloud?.transcribe) throw new Error("Thiếu script nhận dạng. Thử Ctrl+F5.");
 
         OT.setBusy(btn, true, "Đang xử lý…");
+        window.OTToolEvent && window.OTToolEvent("start", { language: document.getElementById("lang").value });
         if (srtBtn) srtBtn.disabled = true;
         lastSrt = "";
         previewEl.textContent = "";
@@ -608,8 +609,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         previewEl.textContent = preview;
         if (statusEl) statusEl.textContent = "Hoàn tất";
+        window.OTToolEvent && window.OTToolEvent("success", { has_text: preview !== "(Không có nội dung.)" });
         setProgress(100);
       } catch (e) {
+        window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
         if (statusEl) statusEl.textContent = e.message || String(e);
         OT.setStatus(e.message || String(e), "err");
         setProgress(0);

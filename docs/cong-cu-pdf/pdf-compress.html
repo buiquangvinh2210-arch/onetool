@@ -504,7 +504,7 @@
 <div id="toastContainer" class="toast-container"></div>
 </div><!--/site-footer-->
 <script src="../assets/js/catalog.js?v=20261127b"></script>
-<script src="../assets/js/layout.js?v=20261127a"></script>
+<script src="../assets/js/layout.js?v=20261210a"></script>
 <script src="../assets/js/core.js?v=20261002a"></script>
 <script src="../assets/js/site.js?v=20261118i"></script>
 <script src="../assets/js/tools/pdf.js" defer></script>
@@ -518,6 +518,7 @@ document.getElementById("runBtn").onclick = async () => {
     if (!file) throw new Error("Chọn PDF.");
     const level = document.querySelector("input[name=level]:checked")?.value || "medium";
     OT.setBusy(btn, true, "Đang nén…");
+    window.OTToolEvent && window.OTToolEvent("start", { level: level });
     OT.setProgress(12);
     OT.setStatus("Đang nén — có thể mất vài chục giây…");
     const { bytes, meta } = await OTPdf.compress(file, level);
@@ -529,7 +530,9 @@ document.getElementById("runBtn").onclick = async () => {
       text: info
     });
     document.getElementById("preview").textContent = info;
+    window.OTToolEvent && window.OTToolEvent("success", { saved_percent: meta.savedPercent });
   } catch (e) {
+    window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
     OT.setStatus(e.message || "Lỗi", "err");
   } finally {
     OT.setBusy(btn, false);

@@ -284,10 +284,12 @@
     stopAll();
     const long = text.length > 1500;
     setStatus(long ? "Creating audio for a long text. This can take 20–60 seconds…" : "Generating speech…");
+    window.OTToolEvent && window.OTToolEvent("start", { chars: text.length, voice: voice });
     try {
       const res = await S.synthesize(text, { voice, style, rate: speed() });
       madeWith = settingsKey();
       setBlob(res.blob, res.meta);
+      window.OTToolEvent && window.OTToolEvent("success", { provider: (res.meta && res.meta.provider) || "" });
       els.audio.play().catch(() => {});
       els.stopBtn.disabled = false;
       startWave();
@@ -300,6 +302,7 @@
         setStatus("Created audio with voice " + currentVoice().name + ". Listen on the right or download it.", "ok");
       }
     } catch (e) {
+      window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
       setStatus(e.message || "Couldn't create the file.", "err");
     } finally {
       busy = false;

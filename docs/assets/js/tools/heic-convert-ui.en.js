@@ -300,6 +300,7 @@
     results = new Array(files.length);
     renderList();
     OT.setBusy(els.runBtn, true, "Converting…");
+    window.OTToolEvent && window.OTToolEvent("start", { files: files.length, format: format });
     setStatus("Converting in your browser…");
     setProgress(2);
 
@@ -337,6 +338,7 @@
       }
 
       if (!ok) {
+        window.OTToolEvent && window.OTToolEvent("error", { error_message: results[0]?.error || "no file converted" });
         setStatus(results[0]?.error || "No files could be converted.", "err");
         showToast?.(results[0]?.error || "Conversion failed.", "error");
       } else {
@@ -349,6 +351,7 @@
           String(format).toUpperCase();
         setStatus(msg, "ok");
         showToast?.(msg, "success");
+        window.OTToolEvent && window.OTToolEvent("success", { files: ok, failed: fail });
         if (typeof OT.setLastResult === "function" && results[firstOk]?.blob) {
           OT.setLastResult({
             blob: results[firstOk].blob,
@@ -358,6 +361,7 @@
         }
       }
     } catch (e) {
+      window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
       setStatus(e.message || String(e), "err");
       showToast?.(e.message || "Conversion failed.", "error");
     } finally {

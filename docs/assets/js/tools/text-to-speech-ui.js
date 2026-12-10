@@ -283,10 +283,12 @@
     stopAll();
     const long = text.length > 1500;
     setStatus(long ? "Đang tạo giọng đọc cho đoạn dài, có thể mất 20–60 giây…" : "Đang tạo giọng đọc…");
+    window.OTToolEvent && window.OTToolEvent("start", { chars: text.length, voice: voice });
     try {
       const res = await S.synthesize(text, { voice, style, rate: speed() });
       madeWith = settingsKey();
       setBlob(res.blob, res.meta);
+      window.OTToolEvent && window.OTToolEvent("success", { provider: (res.meta && res.meta.provider) || "" });
       els.audio.play().catch(() => {});
       els.stopBtn.disabled = false;
       startWave();
@@ -299,6 +301,7 @@
         setStatus("Đã tạo file giọng " + currentVoice().name + ". Nghe bên phải hoặc tải về.", "ok");
       }
     } catch (e) {
+      window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
       setStatus(e.message || "Không tạo được file.", "err");
     } finally {
       busy = false;

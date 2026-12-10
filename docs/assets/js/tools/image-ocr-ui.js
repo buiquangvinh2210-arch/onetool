@@ -225,6 +225,7 @@
     setExport(false);
     words = [];
     setStatus("Đang OCR…");
+    window.OTToolEvent && window.OTToolEvent("start", { ocr_lang: String(lang), scope: scope });
     setProgress(2, "Bắt đầu…");
     try {
       const res = await OTImageOcr.recognize(bitmap, {
@@ -237,8 +238,10 @@
       setExport(true);
       els.resultMeta.textContent = countStats(res.text);
       setStatus("Đã nhận dạng " + (res.text.split(/\s+/).filter(Boolean).length) + " từ", "ok");
+      window.OTToolEvent && window.OTToolEvent("success");
       drawView();
     } catch (e) {
+      window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
       setStatus(e.message || "OCR thất bại.", "err");
       els.resultMeta.textContent = "—";
     } finally {

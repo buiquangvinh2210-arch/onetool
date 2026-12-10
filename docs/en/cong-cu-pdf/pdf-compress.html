@@ -507,7 +507,7 @@
 <div id="toastContainer" class="toast-container"></div>
 </div><!--/site-footer-->
 <script src="../../assets/js/catalog.en.js?v=20261127b"></script>
-<script src="../../assets/js/layout.en.js?v=20261127a"></script>
+<script src="../../assets/js/layout.en.js?v=20261210a"></script>
 <script src="../../assets/js/core.en.js?v=20261002a"></script>
 <script src="../../assets/js/site.en.js?v=20261118i"></script>
 <script src="../../assets/js/tools/pdf.en.js" defer=""></script>
@@ -521,6 +521,7 @@ document.getElementById("runBtn").onclick = async () => {
     if (!file) throw new Error("Choose a PDF.");
     const level = document.querySelector("input[name=level]:checked")?.value || "medium";
     OT.setBusy(btn, true, "Compressing…");
+    window.OTToolEvent && window.OTToolEvent("start", { level: level });
     OT.setProgress(12);
     OT.setStatus("Compressing — this may take a few seconds…");
     const { bytes, meta } = await OTPdf.compress(file, level);
@@ -535,7 +536,9 @@ Saved: ${meta.savedPercent}%`;
       text: info
     });
     document.getElementById("preview").textContent = info;
+    window.OTToolEvent && window.OTToolEvent("success", { saved_percent: meta.savedPercent });
   } catch (e) {
+    window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
     OT.setStatus(e.message || "Error", "err");
   } finally {
     OT.setBusy(btn, false);

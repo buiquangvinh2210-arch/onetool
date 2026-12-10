@@ -88,6 +88,7 @@
   const status = document.getElementById("status");
   const moneyChk = document.getElementById("asMoney");
 
+  let tracked = false;
   function run() {
     try {
       if (!input.value.trim()) {
@@ -96,6 +97,11 @@
         return;
       }
       out.value = toWords(input.value, moneyChk.checked);
+      if (!tracked) {
+        tracked = true;
+        window.OTToolEvent && window.OTToolEvent("start");
+        window.OTToolEvent && window.OTToolEvent("success", { money: moneyChk.checked });
+      }
       status.textContent = "Converted — copy it into your contract / invoice.";
       status.className = "ntw-status is-ok";
       document.dispatchEvent(new CustomEvent("ot:result", {

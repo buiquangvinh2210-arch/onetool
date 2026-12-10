@@ -72,6 +72,32 @@
     console.error("[OneTool layout] ga", err);
   }
 
+  /*
+   * Sự kiện dùng tool cho GA4: tool_start → tool_success | tool_error.
+   * Tool gọi window.OTToolEvent("start") khi bắt đầu xử lý thật (sau khi kiểm tra đầu vào),
+   * rồi "success" hoặc "error". success/error không có start trước đó bị bỏ qua,
+   * để lỗi nhập liệu (chưa chọn file…) không bị đếm là tool hỏng.
+   */
+  (function () {
+    let startedAt = 0;
+    window.OTToolEvent = function (phase, extra) {
+      try {
+        if (phase === "start") startedAt = Date.now();
+        else if (!startedAt) return;
+        const params = Object.assign(
+          { tool: (document.body && document.body.dataset.tool) || "", site_lang: LANG },
+          extra || {}
+        );
+        if (phase !== "start") {
+          params.duration_sec = Math.round((Date.now() - startedAt) / 100) / 10;
+          startedAt = 0;
+        }
+        if (params.error_message != null) params.error_message = String(params.error_message).slice(0, 100);
+        if (typeof window.gtag === "function") window.gtag("event", "tool_" + phase, params);
+      } catch (_) {}
+    };
+  })();
+
   // Shell CSS: ưu tiên nạp sớm trong <head> (ot-shell.css). Chỉ inject fallback nếu thiếu.
   const shellHref = asset("css/ot-shell.css?v=20260826q");
   if (!document.querySelector('link[href*="ot-shell.css"]')) {

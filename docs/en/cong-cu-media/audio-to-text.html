@@ -534,7 +534,7 @@
 <div id="toastContainer" class="toast-container"></div>
 </div><!--/site-footer-->
 <script src="../../assets/js/catalog.en.js?v=20261210a"></script>
-<script src="../../assets/js/layout.en.js?v=20261127a"></script>
+<script src="../../assets/js/layout.en.js?v=20261210a"></script>
 <script src="../../assets/js/core.en.js?v=20261002a"></script>
 <script src="../../assets/js/site.en.js?v=20261118i"></script>
 <script src="../../assets/js/ot-config.en.js" defer=""></script>
@@ -585,6 +585,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!window.OTAudioCloud?.transcribe) throw new Error("Transcription script missing. Try Ctrl+F5.");
 
         OT.setBusy(btn, true, "Processing…");
+        window.OTToolEvent && window.OTToolEvent("start", { language: document.getElementById("lang").value });
         if (srtBtn) srtBtn.disabled = true;
         lastSrt = "";
         previewEl.textContent = "";
@@ -611,8 +612,10 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         previewEl.textContent = preview;
         if (statusEl) statusEl.textContent = "Done";
+        window.OTToolEvent && window.OTToolEvent("success", { has_text: preview !== "(No content.)" });
         setProgress(100);
       } catch (e) {
+        window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
         if (statusEl) statusEl.textContent = e.message || String(e);
         OT.setStatus(e.message || String(e), "err");
         setProgress(0);
