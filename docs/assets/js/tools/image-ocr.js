@@ -122,6 +122,9 @@ window.OTImageOcr = (function () {
     if (/openrouter|gemini|groq|slug instead|unavailable for free|không đọc được chữ|invalid argument/i.test(err)) {
       return "Không đọc được chữ trong ảnh. Thử ảnh rõ hơn, xoay đúng chiều, hoặc crop vùng chữ rồi nhận dạng lại.";
     }
+    if (status >= 500 && (!err || /^error code:\s*\d+/i.test(err) || /<html|cloudflare|quá tải/i.test(err))) {
+      return "Máy chủ AI đang quá tải. Chờ 1–2 phút rồi thử lại, hoặc crop nhỏ vùng chữ.";
+    }
     if (err) return err;
     return fallback || "Không đọc được chữ trong ảnh.";
   }

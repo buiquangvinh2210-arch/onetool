@@ -123,6 +123,9 @@ window.OTImageOcr = (function () {
     if (/openrouter|gemini|groq|slug instead|unavailable for free|không đọc được chữ|invalid argument/i.test(err)) {
       return "Couldn't read any text in the image. Try a clearer image, rotate it upright, or crop the text area and try again.";
     }
+    if (status >= 500 && (!err || /^error code:\s*\d+/i.test(err) || /<html|cloudflare|quá tải/i.test(err))) {
+      return "The AI server is overloaded. Wait 1–2 minutes and try again, or crop a smaller text area.";
+    }
     if (err) return err;
     return fallback || "Couldn't read any text in the image.";
   }

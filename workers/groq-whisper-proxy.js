@@ -35,7 +35,7 @@ export default {
         {
           ok: true,
           service: "onetool-groq-proxy-cf",
-          version: 22,
+          version: 23,
           features: ["whisper", "summarize", "ocr", "tts"],
           chatModel: chatModelId(env),
           providers: {
@@ -247,7 +247,7 @@ function isFallbackError(status, msg) {
     isRateLimited(status, msg) ||
     isModelUnavailable(msg) ||
     badRequest ||
-    [404, 408, 409, 425, 500, 502, 503, 504].includes(Number(status)) ||
+    [404, 408, 409, 425, 500, 502, 503, 504, 520, 521, 522, 523, 524, 525, 526, 527, 529].includes(Number(status)) ||
     locationUnsupported
   );
 }
@@ -263,11 +263,36 @@ function providerError(provider, status, message) {
 function publicErrorStatus(status) {
   const n = Number(status) || 502;
   if (n === 404 || n === 405) return 502;
+  if (n >= 520) return 503;
   return n;
 }
 
-function publicOcrError(msg) {
+const OCR_BUSY_MESSAGE = "Máy chủ AI đang quá tải. Chờ 1–2 phút rồi thử lại, hoặc crop nhỏ vùng chữ.";
+
+/* fetch có giới hạn thời gian: nhà cung cấp treo thì chuyển sang nhà cung cấp kế tiếp
+   thay vì chờ đến khi Cloudflare cắt (lỗi 524 sau ~100 giây). */
+async function fetchWithTimeout(provider, url, init, ms) {
+  if (!(ms > 2000)) throw providerError(provider, 504, "AI timeout");
+  try {
+    return await fetch(url, { ...init, signal: AbortSignal.timeout(ms) });
+  } catch (e) {
+    if (e && (e.name === "TimeoutError" || e.name === "AbortError")) throw providerError(provider, 504, "AI timeout");
+    throw providerError(provider, 502, (e && e.message) || "network error");
+  }
+}
+
+function msLeft(deadline, cap) {
+  return Math.min(cap, deadline - Date.now());
+}
+
+function publicOcrError(msg, status) {
   const t = String(msg || "").trim();
+  if (
+    Number(status) >= 500 &&
+    (/^error code:\s*\d+/i.test(t) || /<html|<!doctype|cloudflare|AI timeout|network error|overloaded|unavailable/i.test(t))
+  ) {
+    return OCR_BUSY_MESSAGE;
+  }
   if (!t) return "Không đọc được chữ trong ảnh. Thử ảnh rõ hơn hoặc crop vùng chữ rồi nhận dạng lại.";
   if (
     /openrouter|gemini|groq|slug instead|unavailable for free|no endpoints found|invalid argument/i.test(t)
@@ -676,24 +701,25 @@ async function parseOcrRequest(request) {
 async function runOcrPayload(payload, cors, env, providers) {
   const { mime, b64, language } = payload;
   const prompt = buildOcrPrompt(language);
+  const deadline = Date.now() + 80000;
 
   const providersToTry = [];
   if (providers.gemini) {
     providersToTry.push({
       name: "gemini",
-      run: () => ocrWithGemini(providers.gemini, b64, mime, prompt, env)
+      run: () => ocrWithGemini(providers.gemini, b64, mime, prompt, env, deadline)
     });
   }
   if (providers.groq.startsWith("gsk_")) {
     providersToTry.push({
       name: "groq",
-      run: () => ocrWithGroq(providers.groq, b64, mime, prompt, env)
+      run: () => ocrWithGroq(providers.groq, b64, mime, prompt, env, deadline)
     });
   }
   if (providers.openrouter) {
     providersToTry.push({
       name: "openrouter",
-      run: () => ocrWithOpenRouter(providers.openrouter, b64, mime, prompt, env)
+      run: () => ocrWithOpenRouter(providers.openrouter, b64, mime, prompt, env, deadline)
     });
   }
 
@@ -726,7 +752,7 @@ async function runOcrPayload(payload, cors, env, providers) {
       lastStatus = e.status || 502;
       if (e.rateLimited) lastRetry = parseRetryAfterSec(lastErr, e.retryAfter);
       if (!isFallbackError(lastStatus, lastErr)) {
-        return json({ error: publicOcrError(lastErr), provider: provider.name }, publicErrorStatus(lastStatus), cors);
+        return json({ error: publicOcrError(lastErr, lastStatus), provider: provider.name }, publicErrorStatus(lastStatus), cors);
       }
     }
   }
@@ -743,7 +769,7 @@ async function runOcrPayload(payload, cors, env, providers) {
     );
   }
 
-  return json({ error: publicOcrError(lastErr) }, publicErrorStatus(lastStatus), cors);
+  return json({ error: publicOcrError(lastErr, lastStatus) }, publicErrorStatus(lastStatus), cors);
 }
 
 function buildOcrPrompt(language) {
@@ -801,7 +827,7 @@ function extractGeminiOcrText(data) {
   return stripOcrFences(parts.map((part) => String(part?.text || "")).join(""));
 }
 
-async function ocrWithGemini(key, b64, mime, prompt, env) {
+async function ocrWithGemini(key, b64, mime, prompt, env, deadline) {
   const preferred = geminiModelId(env);
   const models = [preferred, "gemini-2.5-flash", "gemini-2.0-flash"].filter(
     (m, i, arr) => m && arr.indexOf(m) === i
@@ -809,7 +835,8 @@ async function ocrWithGemini(key, b64, mime, prompt, env) {
   let lastError;
   for (const model of models) {
     try {
-      const response = await fetch(
+      const response = await fetchWithTimeout(
+        "gemini",
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         {
           method: "POST",
@@ -829,7 +856,8 @@ async function ocrWithGemini(key, b64, mime, prompt, env) {
             ],
             generationConfig: { temperature: 0, maxOutputTokens: 8192 }
           })
-        }
+        },
+        msLeft(deadline, 55000)
       );
       const data = await readProviderJson(response, "gemini");
       const text = extractGeminiOcrText(data);
@@ -843,7 +871,7 @@ async function ocrWithGemini(key, b64, mime, prompt, env) {
   throw lastError || providerError("gemini", 502, "Gemini không đọc được chữ trong ảnh.");
 }
 
-async function ocrWithGroq(key, b64, mime, prompt, env) {
+async function ocrWithGroq(key, b64, mime, prompt, env, deadline) {
   const custom = String(env?.GROQ_VISION_MODEL || "").trim();
   const models = custom
     ? [custom, ...GROQ_VISION_MODELS.filter((m) => m !== custom)]
@@ -852,7 +880,7 @@ async function ocrWithGroq(key, b64, mime, prompt, env) {
   let lastError;
   for (const model of models) {
     try {
-      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      const response = await fetchWithTimeout("groq", "https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${key}`,
@@ -872,7 +900,7 @@ async function ocrWithGroq(key, b64, mime, prompt, env) {
             }
           ]
         })
-      });
+      }, msLeft(deadline, 30000));
       const data = await readProviderJson(response, "groq");
       const text = extractChatText(data?.choices?.[0]?.message);
       if (!text) throw providerError("groq", 502, "Groq không đọc được chữ trong ảnh.");
@@ -885,13 +913,13 @@ async function ocrWithGroq(key, b64, mime, prompt, env) {
   throw lastError || providerError("groq", 502, "Groq Vision không trả về kết quả.");
 }
 
-async function ocrWithOpenRouter(key, b64, mime, prompt, env) {
+async function ocrWithOpenRouter(key, b64, mime, prompt, env, deadline) {
   const models = openRouterOcrModels(env);
   const dataUrl = "data:" + (mime === "image/jpg" ? "image/jpeg" : mime) + ";base64," + b64;
   let lastError;
   for (const model of models) {
     try {
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      const response = await fetchWithTimeout("openrouter", "https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${key}`,
@@ -913,7 +941,7 @@ async function ocrWithOpenRouter(key, b64, mime, prompt, env) {
             }
           ]
         })
-      });
+      }, msLeft(deadline, 35000));
       const data = await readProviderJson(response, "openrouter");
       const text = extractChatText(data?.choices?.[0]?.message);
       if (!text) throw providerError("openrouter", 502, "OpenRouter không đọc được chữ trong ảnh.");
