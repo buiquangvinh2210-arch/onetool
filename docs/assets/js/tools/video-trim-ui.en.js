@@ -60,7 +60,7 @@ import { fetchFile, toBlobURL } from "https://cdn.jsdelivr.net/npm/@ffmpeg/util@
     warnBig: "Large file — processing may be slow and memory-heavy.",
     badRange: "Invalid range — end must be after start.",
     done: "Done — trimmed.",
-    modeFast: "Nhanh (stream copy)",
+    modeFast: "Fast (stream copy)",
     modeAccurate: "Precise (re-encode)",
     selLen: (t) => `Clip: ${t}`
   };

@@ -315,7 +315,7 @@ window.OTCatalog = {
     },
     "vietqr": {
       title: "Tạo mã VietQR online miễn phí — QR chuyển khoản | OneTool",
-      desc: "Tạo VietQR NAPAS: ngân hàng, STK, số tiền, nội dung CK — tải PNG. Miễn phí, không đăng ký."
+      desc: "Tạo mã QR chuyển khoản VietQR cho 29 ngân hàng: điền STK, số tiền, nội dung — tải ảnh PNG để in hoặc gửi Zalo. Miễn phí, tạo ngay trên máy."
     },
     "salary-calculator": {
       title: "Tính lương Gross sang Net 2026 — thuế TNCN, BHXH | OneTool",
@@ -1789,33 +1789,91 @@ window.OTCatalog = {
       ]
     },
     "vietqr": {
-      keywords: "tạo mã vietqr, vietqr ngân hàng, qr chuyển khoản, tạo qr mb bank, vietcombank qr, napas vietqr, qr thanh toán",
+      keywords: "tạo mã vietqr, tạo qr chuyển khoản, qr ngân hàng, mã qr nhận tiền, vietqr napas, tạo qr vietcombank, tạo qr mb bank, qr thanh toán cho shop, qr chuyển khoản có số tiền",
       howto: [
-        "Chọn ngân hàng nhận tiền (mã BIN NAPAS).",
-        "Nhập số tài khoản, tuỳ chọn số tiền và nội dung CK không dấu.",
-        "Tạo mã, quét thử bằng app ngân hàng, rồi tải PNG."
+        "Chọn ngân hàng nhận tiền trong danh sách (29 ngân hàng).",
+        "Nhập số tài khoản; điền thêm số tiền và nội dung chuyển khoản nếu cần.",
+        "Bấm Tạo VietQR, mở app ngân hàng quét thử để kiểm tra tên người nhận.",
+        "Tải ảnh PNG để in dán quầy, gửi qua Zalo hoặc đính kèm hóa đơn."
       ],
       faqs: [
         {
           q: "VietQR khác mã QR thường thế nào?",
-          a: "**VietQR** theo chuẩn NAPAS: app ngân hàng đọc BIN + STK + số tiền. QR text thường chỉ mở link web."
+          a: "**VietQR** theo chuẩn chung của NAPAS, chứa mã ngân hàng và số tài khoản (có thể kèm số tiền, nội dung). App ngân hàng đọc được và mở sẵn màn hình chuyển khoản. Mã QR thường chỉ chứa chữ hoặc đường link, app ngân hàng không chuyển tiền được."
         },
         {
           q: "Có cần điền số tiền không?",
-          a: "Không. Để trống thì người chuyển tự nhập số tiền trên app. Điền sẵn thì quét xong ra đúng số."
+          a: "Không. Để trống thì người chuyển tự nhập số tiền — hợp để **in dán quầy** dùng lâu dài. Điền sẵn thì quét xong ra đúng số — hợp để **gửi cho từng đơn hàng**."
+        },
+        {
+          q: "Tên chủ tài khoản tôi gõ có nằm trong mã QR không?",
+          a: "Không. Tên chỉ được **in lên ảnh** cho dễ nhìn. Khi quét, app ngân hàng tự tra và hiện **tên thật** của tài khoản nhận. Người chuyển nên đọc tên đó trước khi bấm chuyển."
+        },
+        {
+          q: "OneTool có lưu số tài khoản của tôi không?",
+          a: "Không. Mã QR được tạo **ngay trên trình duyệt** của bạn, số tài khoản và số tiền không gửi lên máy chủ nào. Đóng trang là hết."
+        },
+        {
+          q: "Nội dung chuyển khoản gõ có dấu được không?",
+          a: "Bạn cứ gõ, tool tự **bỏ dấu** và ký tự đặc biệt, rồi giữ tối đa **25 ký tự** để mọi ngân hàng đọc được. Nên ghi ngắn: mã đơn, số phòng, tên lớp."
+        },
+        {
+          q: "Quét mã báo lỗi thì làm sao?",
+          a: "Kiểm tra lại đã **chọn đúng ngân hàng** và số tài khoản chưa — chọn nhầm ngân hàng là lỗi hay gặp nhất. Khi in, để mã đủ to (cạnh từ 3 cm) và không bị nhăn, lóa."
         }
       ],
       sections: [
         {
           title: "VietQR là gì?",
           paras: [
-            "**VietQR** là mã QR chuyển khoản liên ngân hàng Việt Nam. Khách quét bằng app (MB, Vietcombank, MoMo ngân hàng…) là ra đúng STK, không gõ tay."
+            "**VietQR** là chuẩn mã QR chuyển khoản dùng chung giữa các ngân hàng Việt Nam, do NAPAS quản lý. Người chuyển chỉ cần mở app ngân hàng, quét mã là app điền sẵn **ngân hàng, số tài khoản**, và cả **số tiền, nội dung** nếu có — không phải gõ tay, không sợ sai một số.",
+            "Tool này tạo mã theo đúng chuẩn đó và in ra một tấm ảnh gồm tên ngân hàng, số tài khoản, tên chủ tài khoản và số tiền, sẵn để in hoặc gửi."
           ]
         },
         {
-          title: "Cách tạo mã VietQR miễn phí",
+          title: "Mã có số tiền và mã không có số tiền",
           paras: [
-            "Chọn ngân hàng, nhập STK, bấm **Tạo VietQR**, quét thử một lần rồi in hoặc gửi ảnh. Số tiền và nội dung CK là tuỳ chọn."
+            "Chọn loại mã theo cách bạn dùng:"
+          ],
+          list: [
+            { title: "Không điền số tiền:", text: "mã dùng mãi, in một lần dán ở quầy, bàn thu ngân, cửa hàng online. Khách tự nhập số tiền khi chuyển." },
+            { title: "Điền sẵn số tiền:", text: "mỗi đơn một mã. Hợp để gửi kèm hóa đơn, báo giá, tiền học, tiền nhà — người chuyển không nhập nhầm số. Cần đọc số tiền bằng chữ cho hóa đơn thì dùng [Đọc số thành chữ](cong-cu-tien-ich/number-to-words.html)." },
+            { title: "Nội dung chuyển khoản:", text: "ghi mã đơn hoặc tên người nộp để bạn đối soát sao kê nhanh hơn." }
+          ]
+        },
+        {
+          title: "Dùng để làm gì?",
+          list: [
+            { title: "Cửa hàng, quán ăn:", text: "in mã dán quầy để khách tự chuyển khoản, giảm tiền lẻ." },
+            { title: "Bán hàng online:", text: "gửi ảnh mã có sẵn số tiền qua Zalo, Messenger cho từng đơn." },
+            { title: "Thu tiền nhóm:", text: "tiền lớp, tiền quỹ, tiền ăn chung, tiền điện nước phòng trọ — mỗi người quét là ra đúng số." },
+            { title: "Hóa đơn, báo giá:", text: "dán mã vào cuối hóa đơn để khách thanh toán nhanh." },
+            { title: "Mừng cưới, lì xì:", text: "in mã kèm thiệp hoặc gửi cho người ở xa." }
+          ]
+        },
+        {
+          title: "Dữ liệu của bạn được xử lý thế nào?",
+          paras: [
+            "Mã QR được tạo **hoàn toàn trên trình duyệt** của bạn. Số tài khoản, tên và số tiền không gửi lên máy chủ OneTool hay bên thứ ba nào, và không được lưu lại.",
+            "Số tài khoản ngân hàng không phải thông tin bí mật — ai muốn chuyển tiền cho bạn đều cần nó. Nhưng **không bao giờ** đưa mật khẩu, mã OTP hay ảnh thẻ cho người khác, kể cả khi họ nói cần để \"tạo mã QR\"."
+          ]
+        },
+        {
+          title: "Mẹo để mã quét được ngay",
+          list: [
+            { title: "Luôn quét thử:", text: "sau khi tạo, mở app ngân hàng quét thử, xem đúng tên người nhận rồi mới in hoặc gửi." },
+            { title: "In đủ to:", text: "cạnh mã từ 3 cm trở lên, giấy không bóng, dán chỗ không bị lóa đèn." },
+            { title: "Gửi ảnh gốc:", text: "gửi file PNG thay vì chụp lại màn hình, để ảnh không bị mờ." },
+            { title: "Nhiều tài khoản:", text: "mỗi tài khoản một mã, đặt tên file rõ để không gửi nhầm." }
+          ]
+        },
+        {
+          title: "Lỗi hay gặp",
+          list: [
+            { title: "\"Số tài khoản không tồn tại\":", text: "thường do chọn nhầm ngân hàng. Chọn lại đúng ngân hàng rồi tạo mã mới." },
+            { title: "Không thấy ngân hàng của mình:", text: "danh sách có 29 ngân hàng phổ biến. Nếu chưa có, dùng app ngân hàng của bạn để tạo mã nhận tiền." },
+            { title: "Số tiền hiện sai:", text: "chỉ gõ chữ số, không gõ \"k\" hay \"tr\" — ví dụ 150000 thay vì 150k." },
+            { title: "Cần mã QR cho link, Wi-Fi, văn bản:", text: "VietQR chỉ dùng để chuyển khoản. Mã cho nội dung khác thì dùng [Tạo mã QR](cong-cu-tien-ich/qr-generator.html)." }
           ]
         }
       ]

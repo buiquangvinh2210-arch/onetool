@@ -14,7 +14,7 @@ export const DOCS = path.join(ROOT, "docs");
 
 export const VN = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 // Vietnamese words written without diacritics that also need translating ("PDF sang Word", "Trang 3").
-const VN_ASCII = /(^|[\s(>«·—\-])(sang|Sang|trang|Trang|sau|Sau|xem|Xem)(?=[\s:.,)<»·]|$)/;
+const VN_ASCII = /(^|[\s(>«·—\-])(sang|Sang|trang|Trang|sau|Sau|xem|Xem|Nhanh)(?=[\s:.,)<»·]|$)/;
 export const hasVN = (s) => VN.test(s || "") || VN_ASCII.test(s || "");
 
 // ---------- files ----------

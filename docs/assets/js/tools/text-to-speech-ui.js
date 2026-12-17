@@ -42,7 +42,7 @@
   const ctx = els.canvas.getContext("2d");
 
   function fmt(n) {
-    return Number(n || 0).toLocaleString("vi-VN");
+    return Number(n || 0).toLocaleString(document.documentElement.lang === "en" ? "en-US" : "vi-VN");
   }
 
   function setStatus(msg, kind) {

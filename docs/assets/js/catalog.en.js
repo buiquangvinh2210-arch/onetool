@@ -316,7 +316,7 @@ window.OTCatalog = {
     },
     "vietqr": {
       title: "Free VietQR Generator — Vietnam Bank Transfer QR | OneTool",
-      desc: "Create a NAPAS VietQR with bank, account number, amount and transfer note — download a PNG. Free, no sign-up."
+      desc: "Create VietQR bank-transfer QR codes for 29 Vietnamese banks: enter the account, amount and note — download a PNG to print or send on Zalo. Free, made on your device."
     },
     "salary-calculator": {
       title: "Vietnam Gross to Net Salary Calculator 2026 — Income Tax & Insurance | OneTool",
@@ -1089,7 +1089,7 @@ window.OTCatalog = {
         {
           title: "Fast copy or precise encode?",
           list: [
-            { title: "Nhanh (stream copy)", text: "keeps the original codec, very fast; cut points may shift slightly to the nearest keyframe." },
+            { title: "Fast (stream copy)", text: "keeps the original codec, very fast; cut points may shift slightly to the nearest keyframe." },
             { title: "Precise (re-encode)", text: "libx264 + AAC, frame-accurate cuts, takes longer to process." }
           ]
         },
@@ -1790,33 +1790,91 @@ window.OTCatalog = {
       ]
     },
     "vietqr": {
-      keywords: "vietqr generator, vietnam bank qr code, bank transfer qr vietnam, napas vietqr, vietcombank qr, payment qr code vietnam",
+      keywords: "vietqr generator, bank transfer qr code, vietnam bank qr, qr code to receive money, napas vietqr, vietcombank qr, mb bank qr, payment qr for shops, transfer qr with amount",
       howto: [
-        "Choose the receiving bank (NAPAS BIN code).",
-        "Enter the account number, plus an optional amount and transfer note (no accents).",
-        "Create the code, test-scan it with a banking app, then download the PNG."
+        "Pick the receiving bank from the list (29 banks).",
+        "Enter the account number; add an amount and transfer note if needed.",
+        "Click Create VietQR, then scan it with a banking app to check the recipient name.",
+        "Download the PNG to print for your counter, send on Zalo or attach to an invoice."
       ],
       faqs: [
         {
           q: "How is VietQR different from a regular QR code?",
-          a: "**VietQR** follows the NAPAS standard: banking apps read the bank BIN + account number + amount. A plain text QR only opens a web link."
+          a: "**VietQR** follows NAPAS's shared standard and holds the bank code and account number (optionally the amount and a note). Banking apps read it and open the transfer screen pre-filled. A plain QR code only holds text or a link, so a banking app cannot send money from it."
         },
         {
           q: "Do I have to enter an amount?",
-          a: "No. Leave it empty and the payer enters the amount in their app. Fill it in and the exact amount appears after scanning."
+          a: "No. Leave it empty and the payer types the amount — good for a code you **print and stick at the counter** for long-term use. Fill it in and the scan shows the exact amount — good for **sending per order**."
+        },
+        {
+          q: "Is the account holder name I type stored in the QR code?",
+          a: "No. The name is only **printed on the image** for easy reading. When scanning, the banking app looks up and shows the account's **real name**. The payer should read that name before confirming."
+        },
+        {
+          q: "Does OneTool store my account number?",
+          a: "No. The QR code is created **right in your browser**; the account number and amount are not sent to any server. Close the page and it is gone."
+        },
+        {
+          q: "Can the transfer note include Vietnamese diacritics?",
+          a: "Type it however you like: the tool **removes diacritics** and special characters, then keeps at most **25 characters** so every bank can read it. Keep it short: an order code, room number or class name."
+        },
+        {
+          q: "What if scanning the code shows an error?",
+          a: "Check that you **picked the right bank** and account number — choosing the wrong bank is the most common mistake. When printing, make the code big enough (at least 3 cm wide) and keep it free of creases and glare."
         }
       ],
       sections: [
         {
           title: "What is VietQR?",
           paras: [
-            "**VietQR** is Vietnam's interbank transfer QR code. Customers scan it with a banking app (MB, Vietcombank, MoMo…) and get the right account number without typing."
+            "**VietQR** is the shared bank-transfer QR standard used by Vietnamese banks and managed by NAPAS. The payer just opens a banking app and scans: the app fills in the **bank and account number**, plus the **amount and note** if included — no typing, no risk of a wrong digit.",
+            "This tool builds the code to that standard and produces an image with the bank name, account number, account holder name and amount, ready to print or send."
           ]
         },
         {
-          title: "How to create a VietQR code for free",
+          title: "Codes with and without an amount",
           paras: [
-            "Choose the bank, enter the account number, click **Create VietQR**, test-scan it once, then print or share the image. Amount and transfer note are optional."
+            "Pick the type of code that fits how you use it:"
+          ],
+          list: [
+            { title: "No amount:", text: "a reusable code — print it once for the counter, cash desk or online shop. Customers type the amount themselves." },
+            { title: "Amount filled in:", text: "one code per order. Good for invoices, quotes, tuition or rent — the payer cannot type the wrong amount. To write the amount in Vietnamese words for an invoice, use [Number to words](cong-cu-tien-ich/number-to-words.html)." },
+            { title: "Transfer note:", text: "add an order code or the payer's name so you can match your bank statement faster." }
+          ]
+        },
+        {
+          title: "What is it for?",
+          list: [
+            { title: "Shops and restaurants:", text: "stick the code at the counter so customers transfer by themselves, with less small change." },
+            { title: "Selling online:", text: "send a code image with the amount already set via Zalo or Messenger for each order." },
+            { title: "Collecting from a group:", text: "class funds, shared meals, utility bills in a shared room — everyone scans and gets the exact amount." },
+            { title: "Invoices and quotes:", text: "add the code at the end of an invoice so customers pay quickly." },
+            { title: "Weddings and lucky money:", text: "print the code with an invitation or send it to people far away." }
+          ]
+        },
+        {
+          title: "How is your data handled?",
+          paras: [
+            "The QR code is created **entirely in your browser**. The account number, name and amount are not sent to OneTool's servers or any third party, and nothing is stored.",
+            "A bank account number is not a secret — anyone paying you needs it. But **never** give your password, OTP code or card photos to anyone, even if they say they need them to \"create a QR code\"."
+          ]
+        },
+        {
+          title: "Tips for a code that scans first time",
+          list: [
+            { title: "Always test-scan:", text: "after creating it, scan with a banking app and check the recipient name before printing or sending." },
+            { title: "Print it big enough:", text: "at least 3 cm wide, on non-glossy paper, placed where lights do not cause glare." },
+            { title: "Send the original image:", text: "send the PNG file instead of a screenshot so the image stays sharp." },
+            { title: "Several accounts:", text: "make one code per account and name the files clearly so you never send the wrong one." }
+          ]
+        },
+        {
+          title: "Common errors",
+          list: [
+            { title: "\"Account number does not exist\":", text: "usually the wrong bank was selected. Pick the correct bank and create a new code." },
+            { title: "Your bank is not listed:", text: "the list has 29 common banks. If yours is missing, use your own banking app to create a receiving code." },
+            { title: "Wrong amount shown:", text: "type digits only, not \"k\" or \"tr\" — for example 150000 instead of 150k." },
+            { title: "Need a QR code for a link, Wi-Fi or text:", text: "VietQR is only for bank transfers. For other content use [QR code generator](cong-cu-tien-ich/qr-generator.html)." }
           ]
         }
       ]
