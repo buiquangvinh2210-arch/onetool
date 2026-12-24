@@ -1,0 +1,8 @@
+{
+ "Dùng Giọng trên máy (tải 1 lần 272 MB)": "Use On-device voices (one-time 272 MB download)",
+ "Giọng trực tuyến đang hết lượt miễn phí nên file này dùng giọng dự phòng (chỉ 1 giọng).": "Online voices have run out of free quota, so this file uses a backup voice (1 voice only).",
+ "Dùng Giọng trên máy": "Use On-device voices",
+ "Giọng trực tuyến đang hết lượt miễn phí nên tạm nghe bằng giọng dự phòng (chỉ 1 giọng).": "Online voices have run out of free quota, so you're hearing a backup voice (1 voice only).",
+ "Giọng trực tuyến đang lỗi nên tạm đọc bằng giọng có sẵn của máy (chỉ 1 giọng).": "Online voices aren't responding, so this is your device's built-in voice (1 voice only).",
+ "Giọng trực tuyến đang lỗi và giọng có sẵn của máy không phát được tiếng.": "Online voices aren't responding and your device's built-in voice made no sound."
+}

@@ -31,7 +31,8 @@
     sources: document.getElementById("sourceGroup"),
     styleRow: document.getElementById("styleRow"),
     noteCloud: document.getElementById("noteCloud"),
-    noteLocal: document.getElementById("noteLocal")
+    noteLocal: document.getElementById("noteLocal"),
+    useLocalBtn: document.getElementById("useLocalBtn")
   };
 
   /* "cloud": máy chủ OneTool; "local": VieNeu-TTS chạy trên máy người dùng. */
@@ -55,7 +56,27 @@
     return Number(n || 0).toLocaleString(document.documentElement.lang === "en" ? "en-US" : "vi-VN");
   }
 
+  /* Nút dưới thông báo: chuyển sang giọng trên máy rồi làm lại đúng việc vừa bấm. */
+  let retry = null;
+  function offerLocal(action) {
+    if (!L || !els.useLocalBtn || localState === "unsupported") return;
+    retry = action;
+    els.useLocalBtn.textContent = usedLocal() ? "Dùng Giọng trên máy" : "Dùng Giọng trên máy (tải 1 lần 272 MB)";
+    els.useLocalBtn.hidden = false;
+  }
+
+  /* Máy này đã tải giọng rồi → lần sau vào trang dùng luôn giọng trên máy. */
+  const USED_KEY = "ot_tts_local";
+  function usedLocal() {
+    try {
+      return localStorage.getItem(USED_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
   function setStatus(msg, kind) {
+    if (els.useLocalBtn) els.useLocalBtn.hidden = true;
     els.status.textContent = msg;
     els.status.classList.toggle("is-ok", kind === "ok");
     els.status.classList.toggle("is-err", kind === "err");
@@ -83,6 +104,9 @@
     })
       .then((res) => {
         localState = "ready";
+        try {
+          localStorage.setItem(USED_KEY, "1");
+        } catch (_) {}
         return res;
       })
       .finally(() => {
@@ -272,13 +296,18 @@
   });
   let previewBusy = false;
 
+  /** Trả về true nếu phải dùng giọng dự phòng. */
   async function previewServer(snippet) {
     const key = source + "|" + voice + "|" + style + "|" + snippet;
     let url = previewCache.get(key);
     if (!url) {
       const res = await synth(snippet);
-      if (res.meta && res.meta.provider === "basic") throw new Error("BASIC_VOICE");
       url = URL.createObjectURL(res.blob);
+      /* Giọng dự phòng vẫn là file nghe được → phát luôn, nhưng không lưu để lần sau thử lại giọng chính. */
+      if (res.meta && res.meta.provider === "basic") {
+        await playPreview(url);
+        return true;
+      }
       previewCache.set(key, url);
       if (previewCache.size > 24) {
         const first = previewCache.keys().next().value;
@@ -286,6 +315,11 @@
         previewCache.delete(first);
       }
     }
+    await playPreview(url);
+    return false;
+  }
+
+  async function playPreview(url) {
     previewAudio.src = url;
     previewAudio.playbackRate = speed();
     await previewAudio.play();
@@ -305,7 +339,11 @@
     els.previewBtn.disabled = true;
     setStatus("Đang tạo bản nghe thử giọng " + name + "…");
     try {
-      await previewServer(snippet);
+      if (await previewServer(snippet)) {
+        setStatus("Giọng trực tuyến đang hết lượt miễn phí nên tạm nghe bằng giọng dự phòng (chỉ 1 giọng).");
+        offerLocal(preview);
+        return;
+      }
       setStatus(
         "Đang nghe thử giọng " + name + (snippet.length < text.length ? " (đoạn đầu)" : "") + ". Bấm Tạo file âm thanh để có cả bài.",
         "ok"
@@ -321,12 +359,8 @@
         return;
       }
       if (!("speechSynthesis" in window) || !S.hasBrowserVi()) {
-        setStatus(
-          e && e.message === "BASIC_VOICE"
-            ? "Giọng chính đang quá tải, chưa nghe thử được giọng " + name + ". Muốn nghe ngay, chọn Giọng trên máy ở trên."
-            : (e && e.message) || "Không nghe thử được.",
-          "err"
-        );
+        setStatus((e && e.message) || "Không nghe thử được.", "err");
+        offerLocal(preview);
         return;
       }
     } finally {
@@ -335,24 +369,35 @@
     }
     /* Server lỗi/quá tải → đọc tạm bằng giọng tiếng Việt của máy. */
     try {
-      S.previewBrowser(text, { gender: currentVoice().gender, rate: speed(), voice });
-      els.stopBtn.disabled = false;
-      startWave();
-      setStatus("Giọng chính đang bận nên tạm đọc bằng giọng tiếng Việt của máy (chỉ 1 giọng). Muốn có nhiều giọng ngay, chọn Giọng trên máy ở trên.", "err");
-      const uEnd = () => {
+      const u = S.previewBrowser(text, { gender: currentVoice().gender, rate: speed(), voice });
+      let started = false;
+      const done = () => {
         stopWave();
         els.stopBtn.disabled = true;
       };
-      if (window.speechSynthesis) {
-        const waitEnd = setInterval(() => {
-          if (!speechSynthesis.speaking) {
-            clearInterval(waitEnd);
-            uEnd();
-          }
-        }, 300);
-      }
+      /* Có máy báo có giọng tiếng Việt nhưng kết thúc ngay, không ra tiếng → phải báo, đừng giả vờ đang đọc. */
+      const silent = () => {
+        done();
+        setStatus("Giọng trực tuyến đang lỗi và giọng có sẵn của máy không phát được tiếng.", "err");
+        offerLocal(preview);
+      };
+      const noStart = setTimeout(() => !started && silent(), 3000);
+      u.onstart = () => {
+        started = true;
+        clearTimeout(noStart);
+        els.stopBtn.disabled = false;
+        startWave();
+        setStatus("Giọng trực tuyến đang lỗi nên tạm đọc bằng giọng có sẵn của máy (chỉ 1 giọng).");
+        offerLocal(preview);
+      };
+      u.onend = u.onerror = () => {
+        clearTimeout(noStart);
+        if (started) done();
+        else silent();
+      };
     } catch (e) {
       setStatus(e.message || "Không nghe thử được.", "err");
+      offerLocal(preview);
     }
   }
 
@@ -383,10 +428,8 @@
       els.stopBtn.disabled = false;
       startWave();
       if (res.meta && res.meta.provider === "basic") {
-        setStatus(
-          "Giọng chính đang quá tải nên đã dùng giọng dự phòng (1 giọng, không đổi được giọng). Muốn có nhiều giọng ngay, chọn Giọng trên máy ở trên.",
-          "err"
-        );
+        setStatus("Giọng trực tuyến đang hết lượt miễn phí nên file này dùng giọng dự phòng (chỉ 1 giọng).");
+        offerLocal(createFile);
       } else {
         setStatus("Đã tạo file giọng " + currentVoice().name + ". Nghe bên phải hoặc tải về.", "ok");
       }
@@ -432,6 +475,12 @@
       const btn = e.target.closest("[data-source]");
       if (btn) setSource(btn.dataset.source);
     });
+    els.useLocalBtn.addEventListener("click", async () => {
+      const action = retry;
+      await setSource("local");
+      if (source === "local" && action) action();
+    });
+    if (usedLocal()) setSource("local");
   }
 
   els.speedRange.addEventListener("input", () => {

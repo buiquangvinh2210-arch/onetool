@@ -384,3 +384,8 @@ body[data-tool="text-to-speech"] [hidden] {
 body[data-tool="text-to-speech"] .tts-avatar {
   flex-shrink: 0;
 }
+
+body[data-tool="text-to-speech"] .tts-use-local {
+  width: 100%;
+  margin-top: 10px;
+}
