@@ -35,7 +35,7 @@ export default {
         {
           ok: true,
           service: "onetool-groq-proxy-cf",
-          version: 23,
+          version: 24,
           features: ["whisper", "summarize", "ocr", "tts"],
           chatModel: chatModelId(env),
           providers: {
@@ -1881,30 +1881,41 @@ async function whisperTranscribe(request, cors, env, providers) {
   }
 
   const language = String(form.get("language") || "vi");
-  const model = String(form.get("model") || "whisper-large-v3");
+  /* Trang cũ có thể còn gửi "turbo": luôn bắt đầu bằng large-v3 vì chính xác hơn với tiếng Việt. */
+  const requested = String(form.get("model") || "whisper-large-v3");
+  const model = requested === "whisper-large-v3-turbo" ? "whisper-large-v3" : requested;
   const prompt = String(form.get("prompt") || "").trim();
 
+  /* Tổng thời gian phải dưới ~100 giây, nếu không Cloudflare cắt và trả "error code: 524". */
+  const deadline = Date.now() + 85000;
   const candidates = [];
   if (providers.groq.startsWith("gsk_")) {
     candidates.push({
       name: "groq",
-      run: () => transcribeWithGroq(providers.groq, file, language, model, prompt)
+      run: () => transcribeWithGroq(providers.groq, file, language, model, prompt, deadline)
+    });
+    /* Turbo có hạn mức riêng trên Groq và vẫn trả mốc thời gian → thử trước Gemini. */
+    candidates.push({
+      name: "groq-turbo",
+      run: () => transcribeWithGroq(providers.groq, file, language, "whisper-large-v3-turbo", prompt, deadline)
     });
   }
   if (providers.gemini) {
     candidates.push({
       name: "gemini",
-      run: () => transcribeWithGemini(providers.gemini, file, language, env)
+      run: () => transcribeWithGemini(providers.gemini, file, language, env, deadline)
     });
   }
   if (providers.openrouter && String(env.OPENROUTER_AUDIO_MODEL || "").trim()) {
     candidates.push({
       name: "openrouter",
-      run: () => transcribeWithOpenRouter(providers.openrouter, file, language, env)
+      run: () => transcribeWithOpenRouter(providers.openrouter, file, language, env, deadline)
     });
   }
 
   let lastError = providerError("ai", 503, "Không có nhà cung cấp nhận dạng audio khả dụng.");
+  /* Groq hết lượt nhưng nguồn sau lỗi kiểu khác: vẫn phải báo 429 để trang biết chờ rồi thử lại. */
+  let rateError = null;
   for (const candidate of candidates) {
     try {
       const data = await candidate.run();
@@ -1912,26 +1923,31 @@ async function whisperTranscribe(request, cors, env, providers) {
       return json(data, 200, cors);
     } catch (e) {
       lastError = e;
+      if (!rateError && e.rateLimited) rateError = e;
       if (!isFallbackError(e.status, e.message)) {
+        /* Nguồn dự phòng từ chối file (vd. quá 14 MB) không được che lỗi hết lượt của Groq. */
+        if (rateError) break;
         return json({ error: e.message, provider: candidate.name }, e.status || 502, cors);
       }
     }
   }
 
+  if (rateError) {
+    return json({ error: String(rateError.message), code: "rate_limit" }, 429, cors);
+  }
   return json(
-    {
-      error: String(lastError.message || "Không gọi được dịch vụ nhận dạng."),
-      code: lastError.rateLimited ? "rate_limit" : "transcription_unavailable"
-    },
-    lastError.status || 502,
+    { error: TRANSCRIBE_BUSY_MESSAGE, code: "transcription_unavailable", debug: String(lastError.message || "").slice(0, 180) },
+    publicErrorStatus(lastError.status),
     cors
   );
 }
 
-async function transcribeWithGroq(key, file, language, model, prompt) {
+const TRANSCRIBE_BUSY_MESSAGE = "Máy chủ nhận dạng đang quá tải. Chờ 1–2 phút rồi bấm lại.";
+
+async function transcribeWithGroq(key, file, language, model, prompt, deadline) {
   const out = new FormData();
   out.append("file", file, file.name || "audio.mp3");
-  out.append("model", model === "whisper-large-v3-turbo" ? "whisper-large-v3" : model);
+  out.append("model", model);
   if (language && language !== "auto") {
     out.append("language", language === "vietnamese" ? "vi" : language);
   }
@@ -1939,15 +1955,15 @@ async function transcribeWithGroq(key, file, language, model, prompt) {
   out.append("response_format", "verbose_json");
   out.append("temperature", "0");
 
-  const response = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+  const response = await fetchWithTimeout("groq", "https://api.groq.com/openai/v1/audio/transcriptions", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}` },
     body: out
-  });
+  }, msLeft(deadline, 30000));
   return readProviderJson(response, "groq");
 }
 
-async function transcribeWithGemini(key, file, language, env) {
+async function transcribeWithGemini(key, file, language, env, deadline) {
   const MAX_INLINE_AUDIO_BYTES = 14 * 1024 * 1024;
   if (file.size > MAX_INLINE_AUDIO_BYTES) {
     throw providerError(
@@ -1964,7 +1980,8 @@ async function transcribeWithGemini(key, file, language, env) {
   const model = customAudioModel && !/gemini-2\.5-flash/i.test(customAudioModel)
     ? customAudioModel
     : geminiModelId(env);
-  const response = await fetch(
+  const response = await fetchWithTimeout(
+    "gemini",
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
     {
       method: "POST",
@@ -1989,7 +2006,8 @@ async function transcribeWithGemini(key, file, language, env) {
         ],
         generationConfig: { temperature: 0 }
       })
-    }
+    },
+    msLeft(deadline, 50000)
   );
   const data = await readProviderJson(response, "gemini");
   const text = (data?.candidates?.[0]?.content?.parts || [])
@@ -2000,7 +2018,7 @@ async function transcribeWithGemini(key, file, language, env) {
   return { text, segments: [{ start: 0, end: 0, text }] };
 }
 
-async function transcribeWithOpenRouter(key, file, language, env) {
+async function transcribeWithOpenRouter(key, file, language, env, deadline) {
   const MAX_INLINE_AUDIO_BYTES = 14 * 1024 * 1024;
   if (file.size > MAX_INLINE_AUDIO_BYTES) {
     throw providerError(
@@ -2016,7 +2034,7 @@ async function transcribeWithOpenRouter(key, file, language, env) {
   const format = mimeTypeFromName(file.name).split("/")[1] || "wav";
   const lang = language && language !== "auto" ? ` bằng ngôn ngữ ${language === "vietnamese" ? "tiếng Việt" : language}` : "";
   const base64 = bytesToBase64(new Uint8Array(await file.arrayBuffer()));
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const response = await fetchWithTimeout("openrouter", "https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${key}`,
@@ -2037,7 +2055,7 @@ async function transcribeWithOpenRouter(key, file, language, env) {
         }
       ]
     })
-  });
+  }, msLeft(deadline, 40000));
   const data = await readProviderJson(response, "openrouter");
   const text = String(data?.choices?.[0]?.message?.content || "").trim();
   if (!text) throw providerError("openrouter", 502, "OpenRouter không trả về bản chép lời.");

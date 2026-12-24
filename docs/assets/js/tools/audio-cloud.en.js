@@ -390,6 +390,15 @@ window.OTAudioCloud = (function () {
     return "The server is rate-limiting requests. Wait 1–2 minutes, then click Transcribe again — long videos will pause automatically between chunks.";
   }
 
+  const BUSY_MESSAGE = "The transcription server is overloaded. Wait 1–2 minutes, then click Transcribe again.";
+
+  /** Lỗi tạm thời (mạng chập chờn, máy chủ bận) — thử lại vài lần thay vì bỏ cả file. */
+  function isTransient(e) {
+    if (!e || e.name === "AbortError") return false;
+    if (/Failed to fetch|NetworkError|Load failed/i.test(e.message || "")) return true;
+    return Number(e.status) >= 500;
+  }
+
   async function postGroq(proxy, blob, fileName, { language, signal }) {
     const fd = new FormData();
     fd.append("file", blob, fileName || "audio.wav");
@@ -410,7 +419,9 @@ window.OTAudioCloud = (function () {
           "The transcription API isn't available on this host. Deploy the Cloudflare Worker (workers/README.md) and set whisperCloud in ot-config.js."
         );
       }
-      throw new Error(raw.slice(0, 200) || "Invalid response.");
+      const err = new Error(res.status >= 500 ? BUSY_MESSAGE : raw.slice(0, 200) || "Invalid response.");
+      err.status = res.status;
+      throw err;
     }
     if (!res.ok) {
       const msg = data?.error?.message || data?.error || raw.slice(0, 240);
@@ -425,12 +436,20 @@ window.OTAudioCloud = (function () {
   async function postGroqRetry(proxy, blob, fileName, opts) {
     const { language, signal, onProgress, progressPct } = opts;
     let lastErr;
+    let transient = 0;
     for (let attempt = 0; attempt < 12; attempt++) {
       try {
         return await postGroq(proxy, blob, fileName, { language, signal });
       } catch (e) {
         lastErr = e;
-        if (!e.rateLimited && !isRateLimitMsg(e.message, e.status)) throw e;
+        if (!e.rateLimited && !isRateLimitMsg(e.message, e.status)) {
+          if (!isTransient(e) || transient >= 3) throw e;
+          transient += 1;
+          const pause = 5 * transient;
+          onProgress?.(`The server is busy… retrying in ${pause}s (${transient}/3)`, progressPct ?? 40);
+          await sleep(pause * 1000, signal);
+          continue;
+        }
         if (attempt >= 11) break;
         const parsed = parseRetryAfterSec(e.message);
         const waitSec = Math.min(90, Math.max(4, parsed || Math.round(6 * Math.pow(1.45, attempt))));
@@ -442,6 +461,17 @@ window.OTAudioCloud = (function () {
       }
     }
     throw new Error(friendlyRateLimitError(lastErr?.message || ""));
+  }
+
+  /**
+   * Nguồn dự phòng (Gemini) chỉ trả chữ, không có mốc thời gian (start = end = 0).
+   * Trải đoạn đó theo độ dài thật và đặt sau vùng overlap để mergeSegments không bỏ mất cả đoạn.
+   */
+  function timedSegments(data, len, skip) {
+    const segs = (data.segments || []).filter((s) => String(s.text || "").trim());
+    if (segs.some((s) => Number(s.end) > 0)) return segs;
+    const text = segs.map((s) => s.text).join(" ") || data.text || "";
+    return String(text).trim() ? [{ start: skip, end: Math.max(skip + 0.2, len), text }] : [];
   }
 
   /** Gộp segment theo thời gian, bỏ trùng overlap giữa các chunk. */
@@ -530,13 +560,7 @@ window.OTAudioCloud = (function () {
           onProgress,
           progressPct: 40
         });
-        segments = mergeSegments([], data.segments || [], 0, 0);
-        if (!segments.length && data.text) {
-          const t = cleanSeg(data.text);
-          if (t && !isJunkOnly(data.text)) {
-            segments = [{ start: 0, end: duration || 1, text: t }];
-          }
-        }
+        segments = mergeSegments([], timedSegments(data, duration || 1, 0), 0, 0);
       } else {
         const step = CHUNK_SEC - OVERLAP_SEC;
         const total = Math.max(1, Math.ceil(duration / step));
@@ -556,20 +580,12 @@ window.OTAudioCloud = (function () {
           });
           // Chỉ nhận segment sau vùng overlap (trừ chunk đầu)
           const minStart = start === 0 ? 0 : start + OVERLAP_SEC * 0.55;
-          segments = mergeSegments(segments, data.segments || [], start, minStart);
-
-          // Fallback nếu chunk không trả segments nhưng có text
-          if (!(data.segments || []).length && data.text) {
-            const t = cleanSeg(data.text);
-            if (t && !isJunkOnly(data.text)) {
-              segments = mergeSegments(
-                segments,
-                [{ start: 0, end: end - start, text: t }],
-                start,
-                minStart
-              );
-            }
-          }
+          segments = mergeSegments(
+            segments,
+            timedSegments(data, end - start, minStart - start),
+            start,
+            minStart
+          );
           if (end >= duration - 0.05) break;
         }
       }
@@ -602,7 +618,7 @@ window.OTAudioCloud = (function () {
       if (e.name === "AbortError") throw new Error("Timed out. Try a shorter file or compress it first.");
       if (/Failed to fetch|NetworkError|Load failed/i.test(e.message || "")) {
         if (isLocalHost()) throw new Error("Couldn't reach the local proxy. Run docs/serve-audio.bat.");
-        throw new Error("Couldn't reach /api/whisper.ashx on IIS.");
+        throw new Error("Lost connection to the transcription server. Check your network and try again.");
       }
       if (e.rateLimited || isRateLimitMsg(e.message, e.status)) {
         throw new Error(friendlyRateLimitError(e.message));

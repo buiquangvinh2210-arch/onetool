@@ -364,3 +364,23 @@ html[data-theme="dark"] body[data-tool="text-to-speech"] .tts-voice.is-on,
 html[data-theme="dark"] body[data-tool="text-to-speech"] .tts-style.is-on {
   background: rgba(124, 58, 237, 0.16);
 }
+
+body[data-tool="text-to-speech"] .tts-sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+body[data-tool="text-to-speech"] .tts-sources .tts-style:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+body[data-tool="text-to-speech"] [hidden] {
+  display: none !important;
+}
+
+body[data-tool="text-to-speech"] .tts-avatar {
+  flex-shrink: 0;
+}

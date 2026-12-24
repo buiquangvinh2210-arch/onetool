@@ -319,8 +319,8 @@ window.OTCatalog = {
       desc: "Create VietQR bank-transfer QR codes for 29 Vietnamese banks: enter the account, amount and note — download a PNG to print or send on Zalo. Free, made on your device."
     },
     "salary-calculator": {
-      title: "Vietnam Gross to Net Salary Calculator 2026 — Income Tax & Insurance | OneTool",
-      desc: "Convert gross ↔ net salary under Vietnam's 2026 rules: 15.5 million personal deduction, 6.2 million per dependant, 5-bracket income tax, 50.6 million insurance cap. Free, no sign-up."
+      title: "Vietnam Gross to Net Salary 2026–2027 & Tet Bonus Tax | OneTool",
+      desc: "Vietnam gross ↔ net salary calculator for 2026–2027, including tax on Tet bonuses and 13th-month pay. 5-bracket tax, new minimum wages. Free, runs in your browser."
     },
     "loan-calculator": {
       title: "Loan Calculator — Monthly Payment & Amortization Schedule | OneTool",
@@ -903,7 +903,11 @@ window.OTCatalog = {
         },
         {
           q: "Is my text stored?",
-          a: "To create the voice, your text is sent **temporarily** to the speech service — OneTool does not store your text or audio files."
+          a: "OneTool doesn't store your text or audio files. With **Online voices**, the text is sent temporarily to the speech service. With **On-device voices**, it is read right in your browser and never leaves your device."
+        },
+        {
+          q: "What is the difference between Online voices and On-device voices?",
+          a: "**Online voices** run on a server and work right away, but sometimes run out of free quota. **On-device voices** offer 12 Northern, Central and Southern voices with no usage limit, but need a one-time download of about 272 MB and a reasonably fast device."
         },
         {
           q: "Can it read English?",
@@ -1880,35 +1884,180 @@ window.OTCatalog = {
       ]
     },
     "salary-calculator": {
-      keywords: "gross to net salary vietnam, net to gross salary vietnam, vietnam personal income tax 2026, vietnam salary calculator, vietnam social insurance 2026, family deduction 15.5 million, 5-bracket tax table",
+      keywords: "gross to net salary calculator vietnam, net to gross vietnam, tet bonus tax, 13th month salary tax vietnam, vietnam personal income tax 2027, vietnam regional minimum wage 2027, family deduction 15.5 million, 5-bracket tax table",
       howto: [
-        "Choose Gross → Net or Net → Gross.",
-        "Enter the salary, number of dependants and the region where the company operates.",
+        "Choose the direction: Gross → Net or Net → Gross.",
+        "Enter the salary, number of dependents, the region where the company operates and the effective period.",
+        "For a month with a Tet bonus: enter salary plus bonus, then choose Other amount and enter your usual insurable salary.",
         "See the take-home pay, income tax per bracket and total employer cost."
       ],
       faqs: [
         {
-          q: "What's the net pay on a 20 million VND gross salary in 2026?",
-          a: "With no dependants and insurance paid on the full 20 million: insurance 2.1 million, personal income tax 120,000 VND — **net salary about 17,780,000 VND**."
+          q: "What is the net pay on a 20 million VND gross salary?",
+          a: "With no dependents and insurance paid on the full 20 million: insurance is 2.1 million, taxable income 2.4 million, tax 120,000 VND — **net pay is 17,780,000 VND**. This is the same for the second half of 2026 and for 2027."
+        },
+        {
+          q: "Are Tet bonuses and 13th-month pay taxed in Vietnam?",
+          a: "Yes. It counts as income from wages, so it is **added to your salary for the month you are paid** and taxed with the 5-bracket table. If taxable income is still zero after adding it, no tax is due."
+        },
+        {
+          q: "Is social insurance deducted from a Tet bonus?",
+          a: "Usually not. Bonuses under Article 104 of the Labour Code **are not part of the salary used for compulsory social insurance**. If your company deducts insurance from the bonus, ask the payroll team and check how the payment is written in your contract."
+        },
+        {
+          q: "Why is so much tax withheld in the bonus month?",
+          a: "Because two payments land in one month, your income moves into a higher tax bracket. This is **provisional withholding**: at the annual tax settlement, tax is recalculated on the whole year's income and any overpayment is refunded or offset."
         },
         {
           q: "At what salary do you start paying income tax?",
-          a: "With no dependants and insurance paid on the full salary, tax only starts from about **17.3 million VND/month**. Each dependant raises the threshold by 6.2 million."
+          a: "With no dependents and insurance paid on your full salary, tax starts at about **17.3 million VND/month**. With 1 dependent: about 24.2 million VND/month."
         },
         {
           q: "Is the result 100% exact?",
-          a: "The tool follows the general rules for resident employees. Tax-exempt allowances or company-specific policies may change your actual take-home pay."
+          a: "The tool follows the general rules for resident employees on contracts of 3 months or more. Tax-exempt allowances, other income or company-specific policies may change your actual take-home pay — check with your HR department."
         }
       ],
       sections: [
         {
-          title: "Net salary formula in Vietnam (2026)",
+          title: "Net salary formula",
           paras: [
-            "**Net salary = Gross − Insurance (10.5%) − Personal income tax.** Personal deduction 15.5 million, 6.2 million per dependant; tax follows a 5-bracket table from 5% to 35%. See the [guide to calculating net salary in 2026, with examples](blog/cach-tinh-luong-net-2026.html)."
+            "**Net salary = Gross salary − Compulsory insurance − Personal income tax.** The calculator above does all three steps and shows every deduction."
+          ],
+          list: [
+            {
+              title: "Employee insurance, 10.5%:",
+              text: "social insurance 8%, health insurance 1.5%, unemployment insurance 1%. Social and health insurance are capped at a salary of 50.6 million VND/month (20 times 2,530,000 VND, from 1 July 2026); unemployment insurance is capped at 20 times the regional minimum wage."
+            },
+            {
+              title: "Family deductions:",
+              text: "15.5 million VND/month for yourself and 6.2 million VND/month for each dependent (Resolution 110/2025/UBTVQH15, from the 2026 tax year)."
+            },
+            {
+              title: "Taxable income",
+              text: "= Gross salary − Insurance − Deductions. If the result is zero or negative, no tax is due."
+            }
+          ]
+        },
+        {
+          title: "How are Tet bonuses and 13th-month pay taxed?",
+          paras: [
+            "There is no separate tax rate for Tet bonuses. Your employer **adds the bonus to your salary for the month it is paid**, subtracts insurance (based on your usual salary) and deductions, then applies the 5-bracket table to the rest.",
+            "**Example:** a 20 million VND salary plus a 20 million VND bonus in the same month, with no dependents:"
+          ],
+          list: [
+            {
+              title: "Total income for the month:",
+              text: "40.000.000 đ."
+            },
+            {
+              title: "Insurance:",
+              text: "20,000,000 × 10.5% = 2,100,000 VND (not charged on the bonus)."
+            },
+            {
+              title: "Taxable income:",
+              text: "40.000.000 − 2.100.000 − 15.500.000 = 22.400.000 đ."
+            },
+            {
+              title: "Personal income tax:",
+              text: "10 million × 5% + 12.4 million × 10% = **1,740,000 VND**, compared with 120,000 VND in a normal month."
+            },
+            {
+              title: "Take-home pay:",
+              text: "**36,160,000 VND**. Compared with a normal month (17,780,000 VND), the 20 million bonus adds 18,380,000 VND."
+            }
+          ]
+        },
+        {
+          title: "How to enter a Tet bonus in the calculator",
+          paras: [
+            "Use the **Gross → Net** tab and do this:"
+          ],
+          list: [
+            {
+              title: "Gross salary field:",
+              text: "enter that month's salary plus bonus, for example 40,000,000."
+            },
+            {
+              title: "Insurable salary:",
+              text: "choose **Other amount:** and enter your usual insurable salary, for example 20,000,000. If you skip this step, insurance is also charged on the bonus and the take-home figure is wrong."
+            },
+            {
+              title: "Effective period:",
+              text: "choose the **month you are paid**, not the year the bonus is for."
+            }
+          ]
+        },
+        {
+          title: "Can you get back the extra tax withheld in the bonus month?",
+          paras: [
+            "Often, yes, at least in part. Monthly tax is only provisional; at the annual settlement it is recalculated on your **total income for the year**. Both examples assume 12 full months of work, no dependents and no other income:"
+          ],
+          list: [
+            {
+              title: "15 million salary, 15 million bonus:",
+              text: "792,500 VND is withheld in the bonus month, but the full year's income stays below the taxable level — **all 792,500 VND** is refundable."
+            },
+            {
+              title: "20 million salary, 20 million bonus:",
+              text: "3,060,000 VND is withheld over the year and 2,440,000 VND is due at settlement — an overpayment of **620,000 VND**."
+            },
+            {
+              title: "Which tax year?",
+              text: "Income belongs to the year you **receive it**. Lunar New Year falls on 6 February 2027, so a bonus paid in January or February 2027 belongs to the 2027 tax year, settled in early 2028."
+            }
+          ]
+        },
+        {
+          title: "The 5-bracket personal income tax table",
+          paras: [
+            "Each rate applies only to the part of your income inside that bracket. The table follows the 2025 Personal Income Tax Law and applies to wages from the 2026 tax year. See also [how to calculate net salary, with examples and a comparison with 2025](blog/cach-tinh-luong-net-2026.html)."
+          ],
+          list: [
+            {
+              title: "Bracket 1:",
+              text: "up to 10 million VND/month — 5%."
+            },
+            {
+              title: "Bracket 2:",
+              text: "over 10 to 30 million — 10%."
+            },
+            {
+              title: "Bracket 3:",
+              text: "over 30 to 60 million — 20%."
+            },
+            {
+              title: "Bracket 4:",
+              text: "over 60 to 100 million — 30%."
+            },
+            {
+              title: "Bracket 5:",
+              text: "over 100 million — 35%."
+            }
+          ]
+        },
+        {
+          title: "What changes in 2027?",
+          paras: [
+            "The tax table and deductions stay the same, so net pay does not change for most employees. Two updates are already in the **Effective period** field:"
+          ],
+          list: [
+            {
+              title: "Regional minimum wages rise from 1 January 2027",
+              text: "(Decree 399/2026/ND-CP): Region I 5,700,000 VND, Region II 5,080,000 VND, Region III 4,450,000 VND, Region IV 4,040,000 VND. Employees insured at the minimum level will see slightly higher deductions."
+            },
+            {
+              title: "Employers pay less from 1 February 2027",
+              text: "(Decree 424/2026/ND-CP): the work-accident fund rate drops from 0.5% to 0.3% until the end of 2027, bringing the employer's total to 21.3%. Your own pay is not affected."
+            }
           ]
         }
       ],
-      related: ["loan-calculator", "bhxh-calculator", "number-to-words"]
+      related: [
+        "loan-calculator",
+        "bhxh-calculator",
+        "savings-calculator",
+        "number-to-words"
+      ]
     },
     "loan-calculator": {
       keywords: "loan calculator, installment loan calculator, mortgage calculator, car loan calculator, declining balance interest, flat rate interest, amortization schedule, monthly payment calculator",

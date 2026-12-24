@@ -318,8 +318,8 @@ window.OTCatalog = {
       desc: "Tạo mã QR chuyển khoản VietQR cho 29 ngân hàng: điền STK, số tiền, nội dung — tải ảnh PNG để in hoặc gửi Zalo. Miễn phí, tạo ngay trên máy."
     },
     "salary-calculator": {
-      title: "Tính lương Gross sang Net 2026 — thuế TNCN, BHXH | OneTool",
-      desc: "Đổi lương Gross ↔ Net theo luật 2026: giảm trừ 15,5 triệu, người phụ thuộc 6,2 triệu, thuế TNCN 5 bậc, trần BHXH 50,6 triệu. Miễn phí, không đăng ký."
+      title: "Tính lương Gross sang Net 2026, 2027 — thuế thưởng Tết | OneTool",
+      desc: "Tính lương Gross ↔ Net 2026, 2027 và thuế thưởng Tết, lương tháng 13: giảm trừ 15,5 triệu, thuế TNCN 5 bậc, lương tối thiểu vùng mới. Miễn phí, tính ngay trên máy."
     },
     "loan-calculator": {
       title: "Bảng tính lãi suất vay ngân hàng — trả góp hàng tháng | OneTool",
@@ -902,7 +902,11 @@ window.OTCatalog = {
         },
         {
           q: "Văn bản có bị lưu không?",
-          a: "Để tạo giọng đọc, văn bản được gửi **tạm thời** tới dịch vụ đọc — OneTool không lưu văn bản hay file âm thanh."
+          a: "OneTool không lưu văn bản hay file âm thanh. Với **Giọng trực tuyến**, văn bản được gửi tạm thời tới dịch vụ đọc. Với **Giọng trên máy**, văn bản được đọc ngay trong trình duyệt, không gửi đi đâu."
+        },
+        {
+          q: "Giọng trực tuyến và Giọng trên máy khác nhau thế nào?",
+          a: "**Giọng trực tuyến** chạy trên máy chủ, dùng ngay nhưng có lúc hết lượt miễn phí. **Giọng trên máy** có 12 giọng Bắc, Trung, Nam và không giới hạn lượt, nhưng lần đầu phải tải khoảng 272 MB và cần máy đủ khỏe."
         },
         {
           q: "Đọc được tiếng Anh không?",
@@ -1879,35 +1883,180 @@ window.OTCatalog = {
       ]
     },
     "salary-calculator": {
-      keywords: "tính lương gross sang net, tính lương net sang gross, tính thuế tncn 2026, cách tính lương net, bảo hiểm xã hội 2026, giảm trừ gia cảnh 15,5 triệu, biểu thuế 5 bậc",
+      keywords: "tính lương gross sang net, tính lương net sang gross, thuế thưởng tết, lương tháng 13 có tính thuế không, tính thuế tncn 2027, lương tối thiểu vùng 2027, giảm trừ gia cảnh 15,5 triệu, biểu thuế 5 bậc",
       howto: [
-        "Chọn chiều tính Gross → Net hoặc Net → Gross.",
-        "Nhập mức lương, số người phụ thuộc và vùng nơi công ty hoạt động.",
+        "Chọn chiều tính: Gross → Net hoặc Net → Gross.",
+        "Nhập mức lương, số người phụ thuộc, vùng nơi công ty hoạt động và kỳ áp dụng.",
+        "Tháng có thưởng Tết: nhập tổng lương + thưởng, rồi chọn Mức khác và điền lương đóng bảo hiểm thường ngày.",
         "Xem lương thực nhận, thuế TNCN từng bậc và tổng chi phí doanh nghiệp."
       ],
       faqs: [
         {
-          q: "Lương Gross 20 triệu thì Net bao nhiêu năm 2026?",
-          a: "Không có người phụ thuộc, đóng bảo hiểm trên đủ 20 triệu: bảo hiểm 2,1 triệu, thuế TNCN 120.000 đ — **lương Net khoảng 17.780.000 đ**."
+          q: "Lương Gross 20 triệu thì Net bao nhiêu?",
+          a: "Không có người phụ thuộc, đóng bảo hiểm trên đủ 20 triệu: bảo hiểm 2,1 triệu, thu nhập tính thuế 2,4 triệu, thuế TNCN 120.000 đ — **lương Net 17.780.000 đ**. Mức này giống nhau ở nửa cuối 2026 và năm 2027."
+        },
+        {
+          q: "Thưởng Tết, lương tháng 13 có phải đóng thuế TNCN không?",
+          a: "Có. Khoản này là thu nhập từ tiền lương, tiền công nên được **cộng vào lương của tháng nhận tiền** rồi tính theo biểu thuế 5 bậc. Nếu cộng lại mà thu nhập tính thuế vẫn bằng 0 thì không phải nộp."
+        },
+        {
+          q: "Thưởng Tết có bị trừ bảo hiểm xã hội không?",
+          a: "Thường là không. Tiền thưởng theo Điều 104 Bộ luật Lao động **không thuộc lương đóng BHXH bắt buộc**. Nếu công ty trừ bảo hiểm trên tiền thưởng, bạn nên hỏi lại kế toán và xem khoản đó ghi thế nào trong hợp đồng."
+        },
+        {
+          q: "Vì sao tháng có thưởng Tết bị trừ thuế nhiều vậy?",
+          a: "Vì hai khoản dồn vào một tháng nên thu nhập nhảy lên bậc thuế cao hơn. Đây là **số tạm khấu trừ**: khi quyết toán, thuế được tính lại trên thu nhập cả năm, phần nộp thừa được hoàn hoặc bù trừ."
         },
         {
           q: "Lương bao nhiêu thì phải đóng thuế TNCN?",
-          a: "Không có người phụ thuộc và đóng bảo hiểm trên toàn bộ lương: từ khoảng **17,3 triệu/tháng** mới phát sinh thuế. Mỗi người phụ thuộc nâng ngưỡng thêm 6,2 triệu."
+          a: "Không có người phụ thuộc và đóng bảo hiểm trên toàn bộ lương: từ khoảng **17,3 triệu/tháng** mới phát sinh thuế. Có 1 người phụ thuộc: khoảng 24,2 triệu/tháng."
         },
         {
           q: "Kết quả có chính xác tuyệt đối không?",
-          a: "Công cụ tính theo quy định chung cho người lao động cư trú. Phụ cấp miễn thuế hoặc chính sách riêng của công ty có thể làm số thực nhận khác đi."
+          a: "Công cụ tính theo quy định chung cho người lao động cư trú, hợp đồng từ 3 tháng trở lên. Phụ cấp miễn thuế, thu nhập khác hoặc chính sách riêng của công ty có thể làm số thực nhận khác đi — nên đối chiếu với phòng nhân sự."
         }
       ],
       sections: [
         {
-          title: "Công thức tính lương Net 2026",
+          title: "Công thức tính lương Net",
           paras: [
-            "**Lương Net = Gross − Bảo hiểm (10,5%) − Thuế TNCN.** Giảm trừ bản thân 15,5 triệu, mỗi người phụ thuộc 6,2 triệu; thuế theo biểu 5 bậc 5% – 35%. Xem [hướng dẫn tính lương Net 2026 có ví dụ](blog/cach-tinh-luong-net-2026.html)."
+            "**Lương Net = Lương Gross − Bảo hiểm bắt buộc − Thuế TNCN.** Máy tính ở trên làm đủ ba bước này và ghi rõ từng khoản bị trừ."
+          ],
+          list: [
+            {
+              title: "Bảo hiểm người lao động đóng 10,5%:",
+              text: "BHXH 8%, BHYT 1,5%, BHTN 1%. BHXH và BHYT tính tối đa trên 50,6 triệu/tháng (20 lần mức 2.530.000 đ, áp dụng từ 01/07/2026); BHTN tối đa 20 lần lương tối thiểu vùng."
+            },
+            {
+              title: "Giảm trừ gia cảnh:",
+              text: "15,5 triệu/tháng cho bản thân và 6,2 triệu/tháng cho mỗi người phụ thuộc (Nghị quyết 110/2025/UBTVQH15, áp dụng từ kỳ tính thuế 2026)."
+            },
+            {
+              title: "Thu nhập tính thuế",
+              text: "= Lương Gross − Bảo hiểm − Các khoản giảm trừ. Kết quả bằng 0 hoặc âm thì không phải nộp thuế."
+            }
+          ]
+        },
+        {
+          title: "Thưởng Tết và lương tháng 13 tính thuế thế nào?",
+          paras: [
+            "Không có mức thuế riêng cho thưởng Tết. Công ty **cộng tiền thưởng vào lương của tháng trả**, trừ bảo hiểm (tính trên lương thường ngày) và giảm trừ, rồi áp biểu 5 bậc cho phần còn lại.",
+            "**Ví dụ:** lương 20 triệu, nhận thêm 20 triệu tiền thưởng trong cùng tháng, không có người phụ thuộc:"
+          ],
+          list: [
+            {
+              title: "Tổng thu nhập trong tháng:",
+              text: "40.000.000 đ."
+            },
+            {
+              title: "Bảo hiểm:",
+              text: "20.000.000 × 10,5% = 2.100.000 đ (không tính trên tiền thưởng)."
+            },
+            {
+              title: "Thu nhập tính thuế:",
+              text: "40.000.000 − 2.100.000 − 15.500.000 = 22.400.000 đ."
+            },
+            {
+              title: "Thuế TNCN:",
+              text: "10 triệu × 5% + 12,4 triệu × 10% = **1.740.000 đ**, tháng thường chỉ 120.000 đ."
+            },
+            {
+              title: "Thực nhận:",
+              text: "**36.160.000 đ**. So với tháng thường (17.780.000 đ), khoản thưởng 20 triệu mang về thêm 18.380.000 đ."
+            }
+          ]
+        },
+        {
+          title: "Cách nhập thưởng Tết vào máy tính lương",
+          paras: [
+            "Dùng tab **Gross → Net** và làm như sau:"
+          ],
+          list: [
+            {
+              title: "Ô Lương Gross:",
+              text: "nhập tổng lương + thưởng của tháng đó, ví dụ 40.000.000."
+            },
+            {
+              title: "Lương đóng bảo hiểm:",
+              text: "chọn **Mức khác** và nhập lương đóng bảo hiểm thường ngày, ví dụ 20.000.000. Nếu bỏ qua bước này, máy sẽ tính bảo hiểm trên cả tiền thưởng và ra số thực nhận sai."
+            },
+            {
+              title: "Kỳ áp dụng:",
+              text: "chọn theo **tháng nhận tiền**, không phải năm mà khoản thưởng ghi nhận."
+            }
+          ]
+        },
+        {
+          title: "Bị trừ thuế nhiều ở tháng Tết có lấy lại được không?",
+          paras: [
+            "Thường là được một phần. Thuế trừ hằng tháng chỉ là tạm tính; khi quyết toán, thuế được tính lại trên **tổng thu nhập cả năm**. Hai ví dụ dưới đây tính cho người làm đủ 12 tháng, không có người phụ thuộc, không có thu nhập khác:"
+          ],
+          list: [
+            {
+              title: "Lương 15 triệu, thưởng 15 triệu:",
+              text: "tháng Tết bị trừ 792.500 đ, nhưng tính cả năm thì thu nhập chưa tới mức chịu thuế — được hoàn lại **toàn bộ 792.500 đ**."
+            },
+            {
+              title: "Lương 20 triệu, thưởng 20 triệu:",
+              text: "cả năm bị khấu trừ 3.060.000 đ, số phải nộp khi quyết toán là 2.440.000 đ — nộp thừa **620.000 đ**."
+            },
+            {
+              title: "Tính vào năm nào?",
+              text: "Thu nhập tính theo năm **nhận tiền**. Tết Đinh Mùi rơi vào 06/02/2027, nên thưởng trả trong tháng 01 hoặc 02/2027 thuộc kỳ thuế năm 2027, quyết toán vào đầu năm 2028."
+            }
+          ]
+        },
+        {
+          title: "Biểu thuế TNCN 5 bậc",
+          paras: [
+            "Mỗi bậc chỉ áp thuế suất cho phần thu nhập nằm trong bậc đó. Biểu này theo Luật Thuế thu nhập cá nhân 2025, áp dụng cho tiền lương từ kỳ tính thuế 2026. Xem thêm [cách tính lương Net có ví dụ và so sánh với 2025](blog/cach-tinh-luong-net-2026.html)."
+          ],
+          list: [
+            {
+              title: "Bậc 1:",
+              text: "đến 10 triệu/tháng — 5%."
+            },
+            {
+              title: "Bậc 2:",
+              text: "trên 10 đến 30 triệu — 10%."
+            },
+            {
+              title: "Bậc 3:",
+              text: "trên 30 đến 60 triệu — 20%."
+            },
+            {
+              title: "Bậc 4:",
+              text: "trên 60 đến 100 triệu — 30%."
+            },
+            {
+              title: "Bậc 5:",
+              text: "trên 100 triệu — 35%."
+            }
+          ]
+        },
+        {
+          title: "Có gì thay đổi từ năm 2027?",
+          paras: [
+            "Biểu thuế và mức giảm trừ giữ nguyên, nên phần lớn người lao động có lương Net không đổi. Hai điểm mới đã có sẵn trong ô **Kỳ áp dụng**:"
+          ],
+          list: [
+            {
+              title: "Lương tối thiểu vùng tăng từ 01/01/2027",
+              text: "(Nghị định 399/2026/NĐ-CP): Vùng I 5.700.000 đ, Vùng II 5.080.000 đ, Vùng III 4.450.000 đ, Vùng IV 4.040.000 đ. Người đóng bảo hiểm ở mức sàn sẽ bị trừ nhiều hơn một chút."
+            },
+            {
+              title: "Doanh nghiệp đóng ít hơn từ 01/02/2027",
+              text: "(Nghị định 424/2026/NĐ-CP): quỹ tai nạn lao động giảm từ 0,5% xuống 0,3% đến hết năm 2027, tổng phần công ty đóng còn 21,3%. Lương của bạn không bị ảnh hưởng."
+            }
           ]
         }
       ],
-      related: ["loan-calculator", "bhxh-calculator", "number-to-words"]
+      related: [
+        "loan-calculator",
+        "bhxh-calculator",
+        "savings-calculator",
+        "number-to-words"
+      ]
     },
     "loan-calculator": {
       keywords: "tính lãi vay ngân hàng, tính lãi vay trả góp, vay mua nhà trả góp, vay mua xe trả góp, lãi suất dư nợ giảm dần, lãi phẳng, lịch trả nợ, vay 1 tỷ trả mỗi tháng bao nhiêu",

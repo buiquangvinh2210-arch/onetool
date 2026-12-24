@@ -2,15 +2,28 @@
 (function () {
   "use strict";
 
+  /* Lương tối thiểu vùng: NĐ 293/2025 (năm 2026), NĐ 399/2026 (từ 01/01/2027). */
+  const REGION_MIN_2026 = { 1: 5310000, 2: 4730000, 3: 4140000, 4: 3700000 };
+  const REGION_MIN_2027 = { 1: 5700000, 2: 5080000, 3: 4450000, 4: 4040000 };
+  /* employerBhxh: 14% hưu trí + 3% ốm đau thai sản + tai nạn lao động 0,5% (0,3% từ 02/2027 đến hết 2027, NĐ 424/2026). */
   const PERIODS = {
-    "2026h2": { label: "From 1 July 2026", baseSalary: 2530000 },
-    "2026h1": { label: "01/01 – 30/06/2026", baseSalary: 2340000 }
+    "2027b": { label: "From 1 February 2027", baseSalary: 2530000, regionMin: REGION_MIN_2027, employerBhxh: 0.173 },
+    "2027a": { label: "January 2027", baseSalary: 2530000, regionMin: REGION_MIN_2027, employerBhxh: 0.175 },
+    "2026h2": { label: "01/07 – 31/12/2026", baseSalary: 2530000, regionMin: REGION_MIN_2026, employerBhxh: 0.175 },
+    "2026h1": { label: "01/01 – 30/06/2026", baseSalary: 2340000, regionMin: REGION_MIN_2026, employerBhxh: 0.175 }
   };
-  const REGION_MIN = { 1: 5310000, 2: 4730000, 3: 4140000, 4: 3700000 };
+  const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV" };
+
+  function currentPeriod(now) {
+    const ym = now.getFullYear() * 100 + now.getMonth() + 1;
+    if (ym >= 202702) return "2027b";
+    if (ym === 202701) return "2027a";
+    return ym >= 202607 ? "2026h2" : "2026h1";
+  }
   const SELF_DEDUCTION = 15500000;
   const DEPENDENT_DEDUCTION = 6200000;
   const EMPLOYEE_RATES = { bhxh: 0.08, bhyt: 0.015, bhtn: 0.01 };
-  const EMPLOYER_RATES = { bhxh: 0.175, bhyt: 0.03, bhtn: 0.01 };
+  const EMPLOYER_RATES = { bhyt: 0.03, bhtn: 0.01 };
   const BRACKETS = [
     { upTo: 10000000, rate: 0.05 },
     { upTo: 30000000, rate: 0.1 },
@@ -85,7 +98,7 @@
   function grossToNet(gross, opts) {
     const period = PERIODS[opts.period];
     const capSocial = period.baseSalary * 20;
-    const capUnemployment = REGION_MIN[opts.region] * 20;
+    const capUnemployment = period.regionMin[opts.region] * 20;
     const insBase = opts.insCustom ? opts.insAmount : gross;
     const socialBase = Math.min(insBase, capSocial);
     const unemploymentBase = Math.min(insBase, capUnemployment);
@@ -102,7 +115,7 @@
     const pit = Math.round(tax.total);
 
     const employer = {
-      bhxh: Math.round(socialBase * EMPLOYER_RATES.bhxh),
+      bhxh: Math.round(socialBase * period.employerBhxh),
       bhyt: Math.round(socialBase * EMPLOYER_RATES.bhyt),
       bhtn: Math.round(unemploymentBase * EMPLOYER_RATES.bhtn)
     };
@@ -149,7 +162,7 @@
       insAmount: parseMoney(els.insAmount.value),
       deps: Math.max(0, Math.min(20, parseInt(els.deps.value, 10) || 0)),
       region: Number(els.region.value) || 1,
-      period: els.period.value in PERIODS ? els.period.value : "2026h2"
+      period: els.period.value in PERIODS ? els.period.value : currentPeriod(new Date())
     };
   }
 
@@ -193,7 +206,7 @@
 
     els.employer.innerHTML = [
       row("Gross salary", fmtVnd(r.gross)),
-      row("BHXH (17,5%)", "+ " + fmtVnd(r.employer.bhxh)),
+      row(`BHXH (${String(Math.round(PERIODS[opts.period].employerBhxh * 1000) / 10).replace(".", ",")}%)`, "+ " + fmtVnd(r.employer.bhxh)),
       row("BHYT (3%)", "+ " + fmtVnd(r.employer.bhyt)),
       row("BHTN (1%)", "+ " + fmtVnd(r.employer.bhtn)),
       row("Total employer cost", fmtVnd(r.cost), "is-total")
@@ -211,8 +224,16 @@
     ].join("\n");
   }
 
+  /* Mức lương tối thiểu trong danh sách vùng đổi theo kỳ áp dụng. */
+  function syncRegions(periodId) {
+    [...els.region.options].forEach((o) => {
+      o.textContent = `Region ${ROMAN[o.value]} — ${fmtVnd(PERIODS[periodId].regionMin[o.value])}`;
+    });
+  }
+
   function run() {
     const opts = readOpts();
+    syncRegions(opts.period);
     els.insAmount.disabled = !opts.insCustom;
     const amount = parseMoney(els.amount.value);
     if (!amount) {
@@ -235,14 +256,14 @@
     render(r, opts);
     els.copyBtn.disabled = false;
 
-    const floor = REGION_MIN[opts.region];
+    const floor = PERIODS[opts.period].regionMin[opts.region];
     if (r.insBase < floor) {
       setStatus(`Note: the insured salary is below the regional minimum wage ${opts.region} (${fmtVnd(floor)}) — the legal floor.`, "warn");
     } else {
       setStatus(mode === "gross" ? `Net take-home pay: ${fmtVnd(r.net)}.` : `Gross salary to negotiate: ${fmtVnd(r.gross)}.`, "ok");
     }
     document.dispatchEvent(new CustomEvent("ot:result", {
-      detail: { text: summaryText(r, opts), title: "Gross ↔ Net Salary Calculator 2026" }
+      detail: { text: summaryText(r, opts), title: "Gross ↔ Net salary calculator" }
     }));
   }
 
@@ -290,6 +311,7 @@
     }
   });
 
-  window.OTSalary = { grossToNet, netToGross };
+  window.OTSalary = { grossToNet, netToGross, currentPeriod };
+  els.period.value = currentPeriod(new Date());
   run();
 })();

@@ -4,6 +4,7 @@
 (function () {
   const S = window.OTTextToSpeech;
   if (!S) return;
+  const L = window.OTLocalTTS;
 
   const SAMPLES = {
     chao: "Xin chào, đây là giọng đọc tiếng Việt trên OneTool. Bạn có thể nghe thử ngay hoặc tạo file WAV để tải về máy.",
@@ -26,10 +27,19 @@
     audio: document.getElementById("audioEl"),
     canvas: document.getElementById("waveCanvas"),
     playerMeta: document.getElementById("playerMeta"),
-    fileInput: document.getElementById("fileInput")
+    fileInput: document.getElementById("fileInput"),
+    sources: document.getElementById("sourceGroup"),
+    styleRow: document.getElementById("styleRow"),
+    noteCloud: document.getElementById("noteCloud"),
+    noteLocal: document.getElementById("noteLocal")
   };
 
-  let voice = "Kore";
+  /* "cloud": máy chủ OneTool; "local": VieNeu-TTS chạy trên máy người dùng. */
+  let source = "cloud";
+  const picked = { cloud: "Kore", local: "Mai Anh" };
+  let localState = "";
+  let voice = picked.cloud;
+  let aborter = null;
   let style = "natural";
   let blob = null;
   let objectUrl = "";
@@ -55,8 +65,75 @@
     return Number(els.speedRange.value || 100) / 100;
   }
 
+  function voices() {
+    return source === "local" ? L.VOICES : S.VOICES;
+  }
+
+  function synth(text) {
+    if (source !== "local") return S.synthesize(text, { voice, style, rate: speed() });
+    aborter = new AbortController();
+    els.stopBtn.disabled = false;
+    return L.synthesize(text, {
+      voice,
+      signal: aborter.signal,
+      onProgress: (p) => {
+        if (p.phase === "download") setStatus("Đang tải giọng về máy (chỉ lần đầu): " + p.pct + "%…");
+        else setStatus("Đang tạo giọng trên máy bạn: " + p.pct + "%…");
+      }
+    })
+      .then((res) => {
+        localState = "ready";
+        return res;
+      })
+      .finally(() => {
+        aborter = null;
+        renderActions();
+      });
+  }
+
+  function renderActions() {
+    const needDownload = source === "local" && localState === "download";
+    els.previewBtn.textContent = needDownload ? "Tải giọng & nghe thử" : "Nghe thử";
+    els.runBtn.textContent = needDownload ? "Tải giọng & tạo file" : "Tạo file âm thanh";
+  }
+
+  async function setSource(next) {
+    if (next === source || busy || previewBusy) return;
+    stopAll();
+    picked[source] = voice;
+    source = next;
+    voice = picked[source];
+    const local = source === "local";
+    els.sources.querySelectorAll("[data-source]").forEach((b) => {
+      const on = b.dataset.source === source;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-checked", String(on));
+    });
+    /* Giọng trên máy đã có sẵn phong cách theo từng giọng. */
+    els.styleRow.hidden = local;
+    els.noteCloud.hidden = local;
+    els.noteLocal.hidden = !local;
+    renderVoices();
+    renderActions();
+    setStatus("Chọn giọng rồi bấm nghe thử hoặc tạo file.");
+    if (!local) return;
+    try {
+      localState = await L.state();
+    } catch (_) {
+      localState = "download";
+    }
+    if (source !== "local") return;
+    if (localState === "unsupported") {
+      await setSource("cloud");
+      els.sources.querySelector('[data-source="local"]').disabled = true;
+      setStatus("Trình duyệt hoặc máy này không chạy được giọng trên máy. Hãy dùng giọng trực tuyến.", "err");
+      return;
+    }
+    renderActions();
+  }
+
   function currentVoice() {
-    return S.VOICES.find((v) => v.id === voice) || S.VOICES[0];
+    return voices().find((v) => v.id === voice) || voices()[0];
   }
 
   function updateChars() {
@@ -119,7 +196,7 @@
   }
 
   function settingsKey() {
-    return voice + "|" + style + "|" + speed();
+    return source + "|" + voice + "|" + style + "|" + speed();
   }
 
   function applyPlaybackRate() {
@@ -133,7 +210,7 @@
   }
 
   function renderVoices() {
-    els.voiceGrid.innerHTML = S.VOICES.map((v) => {
+    els.voiceGrid.innerHTML = voices().map((v) => {
       const on = v.id === voice ? " is-on" : "";
       const initial = v.name.slice(0, 1);
       return (
@@ -157,6 +234,7 @@
   }
 
   function stopAll() {
+    if (aborter) aborter.abort();
     S.stopBrowser();
     try {
       previewAudio.pause();
@@ -195,10 +273,10 @@
   let previewBusy = false;
 
   async function previewServer(snippet) {
-    const key = voice + "|" + style + "|" + snippet;
+    const key = source + "|" + voice + "|" + style + "|" + snippet;
     let url = previewCache.get(key);
     if (!url) {
-      const res = await S.synthesize(snippet, { voice, style, rate: speed() });
+      const res = await synth(snippet);
       if (res.meta && res.meta.provider === "basic") throw new Error("BASIC_VOICE");
       url = URL.createObjectURL(res.blob);
       previewCache.set(key, url);
@@ -219,7 +297,7 @@
       setStatus("Nhập văn bản trước khi nghe thử.", "err");
       return;
     }
-    if (previewBusy) return;
+    if (previewBusy || busy) return;
     stopAll();
     const snippet = previewSnippet(text);
     const name = currentVoice().name;
@@ -234,10 +312,18 @@
       );
       return;
     } catch (e) {
+      if (e && e.name === "AbortError") {
+        setStatus("Đã dừng.", "");
+        return;
+      }
+      if (source === "local") {
+        setStatus((e && e.message) || "Không nghe thử được.", "err");
+        return;
+      }
       if (!("speechSynthesis" in window) || !S.hasBrowserVi()) {
         setStatus(
           e && e.message === "BASIC_VOICE"
-            ? "Giọng chính đang quá tải, chưa nghe thử được giọng " + name + ". Thử lại sau ít phút."
+            ? "Giọng chính đang quá tải, chưa nghe thử được giọng " + name + ". Muốn nghe ngay, chọn Giọng trên máy ở trên."
             : (e && e.message) || "Không nghe thử được.",
           "err"
         );
@@ -252,7 +338,7 @@
       S.previewBrowser(text, { gender: currentVoice().gender, rate: speed(), voice });
       els.stopBtn.disabled = false;
       startWave();
-      setStatus("Giọng chính đang bận nên tạm đọc bằng giọng tiếng Việt của máy (chỉ 1 giọng). Thử lại sau ít phút để nghe giọng đã chọn.", "err");
+      setStatus("Giọng chính đang bận nên tạm đọc bằng giọng tiếng Việt của máy (chỉ 1 giọng). Muốn có nhiều giọng ngay, chọn Giọng trên máy ở trên.", "err");
       const uEnd = () => {
         stopWave();
         els.stopBtn.disabled = true;
@@ -276,7 +362,7 @@
       setStatus("Nhập văn bản trước khi tạo file.", "err");
       return;
     }
-    if (busy) return;
+    if (busy || previewBusy) return;
     busy = true;
     els.runBtn.disabled = true;
     els.progress.hidden = false;
@@ -285,22 +371,30 @@
     setStatus(long ? "Đang tạo giọng đọc cho đoạn dài, có thể mất 20–60 giây…" : "Đang tạo giọng đọc…");
     window.OTToolEvent && window.OTToolEvent("start", { chars: text.length, voice: voice });
     try {
-      const res = await S.synthesize(text, { voice, style, rate: speed() });
+      const res = await synth(text);
       madeWith = settingsKey();
       setBlob(res.blob, res.meta);
-      window.OTToolEvent && window.OTToolEvent("success", { provider: (res.meta && res.meta.provider) || "" });
+      window.OTToolEvent && window.OTToolEvent("success", {
+        provider: (res.meta && res.meta.provider) || "",
+        /* Dùng chiều "Error message" có sẵn trong GA4 để đếm số lần phải dùng giọng dự phòng. */
+        ...(res.meta && res.meta.provider === "basic" ? { error_message: "backup voice" } : {})
+      });
       els.audio.play().catch(() => {});
       els.stopBtn.disabled = false;
       startWave();
       if (res.meta && res.meta.provider === "basic") {
         setStatus(
-          "Giọng chính đang quá tải nên đã dùng giọng dự phòng (1 giọng, không đổi được giọng). Thử lại sau ít phút để có giọng đã chọn.",
+          "Giọng chính đang quá tải nên đã dùng giọng dự phòng (1 giọng, không đổi được giọng). Muốn có nhiều giọng ngay, chọn Giọng trên máy ở trên.",
           "err"
         );
       } else {
         setStatus("Đã tạo file giọng " + currentVoice().name + ". Nghe bên phải hoặc tải về.", "ok");
       }
     } catch (e) {
+      if (e && e.name === "AbortError") {
+        setStatus("Đã dừng.", "");
+        return;
+      }
       window.OTToolEvent && window.OTToolEvent("error", { error_message: e.message || String(e) });
       setStatus(e.message || "Không tạo được file.", "err");
     } finally {
@@ -316,7 +410,7 @@
 
   els.voiceGrid.addEventListener("click", (e) => {
     const btn = e.target.closest(".tts-voice");
-    if (!btn) return;
+    if (!btn || busy || previewBusy) return;
     const wasPreviewing = !previewAudio.paused;
     voice = btn.dataset.voice;
     renderVoices();
@@ -332,6 +426,13 @@
       hintIfChanged();
     });
   });
+
+  if (L && els.sources) {
+    els.sources.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-source]");
+      if (btn) setSource(btn.dataset.source);
+    });
+  }
 
   els.speedRange.addEventListener("input", () => {
     const r = speed();
