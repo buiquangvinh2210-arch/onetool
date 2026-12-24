@@ -122,7 +122,7 @@
     els.runBtn.textContent = needDownload ? "Download & create file" : "Create audio file";
   }
 
-  async function setSource(next) {
+  async function setSource(next, auto) {
     if (next === source || busy || previewBusy) return;
     stopAll();
     picked[source] = voice;
@@ -138,6 +138,7 @@
     els.styleRow.hidden = local;
     els.noteCloud.hidden = local;
     els.noteLocal.hidden = !local;
+    if (local && !localState) localState = usedLocal() ? "ready" : "download";
     renderVoices();
     renderActions();
     setStatus("Pick a voice, then preview it or create a file.");
@@ -151,7 +152,7 @@
     if (localState === "unsupported") {
       await setSource("cloud");
       els.sources.querySelector('[data-source="local"]').disabled = true;
-      setStatus("This browser or device can't run on-device voices. Please use online voices.", "err");
+      setStatus("This browser or device can't run on-device voices. Please use online voices.", auto ? "" : "err");
       return;
     }
     renderActions();
@@ -481,7 +482,8 @@
       await setSource("local");
       if (source === "local" && action) action();
     });
-    if (usedLocal()) setSource("local");
+    /* Giọng trên máy đứng đầu và được chọn sẵn; mô hình vẫn chỉ tải khi người dùng bấm nút. */
+    setSource("local", true);
   }
 
   els.speedRange.addEventListener("input", () => {
@@ -556,7 +558,7 @@
 
   S.probeHealth().then((h) => {
     cloudReady = !!(h && h.ready);
-    if (cloudReady) return;
+    if (cloudReady || source === "local") return;
     setStatus("Creating a WAV file requires an updated Worker (POST /tts). You can still preview on your device.", "err");
   });
 })();

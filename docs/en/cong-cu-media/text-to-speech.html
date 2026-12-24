@@ -397,13 +397,13 @@
           <h2>2 · Voice</h2>
         </div>
         <div class="tts-sources" id="sourceGroup" role="radiogroup" aria-label="Voice source">
-          <button type="button" class="tts-style is-on" data-source="cloud" role="radio" aria-checked="true"><strong>Online voices</strong><em>Ready to use, no download</em></button>
-          <button type="button" class="tts-style" data-source="local" role="radio" aria-checked="false"><strong>On-device voices</strong><em>12 voices, no limit, one-time 272 MB download</em></button>
+          <button type="button" class="tts-style is-on" data-source="local" role="radio" aria-checked="true"><strong>On-device voices</strong><em>12 voices, no limit, one-time 272 MB download</em></button>
+          <button type="button" class="tts-style" data-source="cloud" role="radio" aria-checked="false"><strong>Online voices</strong><em>Ready to use, no download</em></button>
         </div>
         <p class="tts-label">Voice</p>
         <div class="tts-voices" id="voiceGrid" role="radiogroup" aria-label="Choose a voice"></div>
 
-        <div class="tts-row" id="styleRow">
+        <div class="tts-row" id="styleRow" hidden="">
           <div>
             <p class="tts-label">Style</p>
             <div class="tts-styles" role="group">
@@ -423,8 +423,8 @@
           <div class="tts-speed-marks"><span>Slow</span><span>Normal</span><span>Fast</span></div>
         </div>
 
-        <p class="tts-note" id="noteLocal" hidden="">Speech is generated on your device and your text is never sent anywhere. The first use downloads about 272 MB, so Wi-Fi is recommended. Slower devices may take longer. Voices: <a href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">VieNeu-TTS</a>.</p>
-        <p class="tts-note" id="noteCloud">Preview reads the opening in the chosen voice. Your text is sent temporarily to the speech service to create the voice — OneTool does not store it.</p>
+        <p class="tts-note" id="noteLocal">Speech is generated on your device and your text is never sent anywhere. The first use downloads about 272 MB, so Wi-Fi is recommended. Slower devices may take longer. Voices: <a href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">VieNeu-TTS</a>.</p>
+        <p class="tts-note" id="noteCloud" hidden="">Preview reads the opening in the chosen voice. Your text is sent temporarily to the speech service to create the voice — OneTool does not store it.</p>
         <div class="tts-actions">
           <button type="button" class="btn btn-outline" id="previewBtn">Preview</button>
           <button type="button" class="btn btn-primary" id="runBtn">Create audio file</button>
@@ -576,7 +576,7 @@
 <script src="../../assets/js/site.en.js?v=20261118i"></script>
 <script src="../../assets/js/tools/text-to-speech.en.js?v=20261205b"></script>
 <script src="../../assets/js/tools/text-to-speech-local.en.js?v=20261224a"></script>
-<script src="../../assets/js/tools/text-to-speech-ui.en.js?v=20261224c"></script>
+<script src="../../assets/js/tools/text-to-speech-ui.en.js?v=20261224d"></script>
 
 
 </body></html>

@@ -121,7 +121,7 @@
     els.runBtn.textContent = needDownload ? "Tải giọng & tạo file" : "Tạo file âm thanh";
   }
 
-  async function setSource(next) {
+  async function setSource(next, auto) {
     if (next === source || busy || previewBusy) return;
     stopAll();
     picked[source] = voice;
@@ -137,6 +137,7 @@
     els.styleRow.hidden = local;
     els.noteCloud.hidden = local;
     els.noteLocal.hidden = !local;
+    if (local && !localState) localState = usedLocal() ? "ready" : "download";
     renderVoices();
     renderActions();
     setStatus("Chọn giọng rồi bấm nghe thử hoặc tạo file.");
@@ -150,7 +151,7 @@
     if (localState === "unsupported") {
       await setSource("cloud");
       els.sources.querySelector('[data-source="local"]').disabled = true;
-      setStatus("Trình duyệt hoặc máy này không chạy được giọng trên máy. Hãy dùng giọng trực tuyến.", "err");
+      setStatus("Trình duyệt hoặc máy này không chạy được giọng trên máy. Hãy dùng giọng trực tuyến.", auto ? "" : "err");
       return;
     }
     renderActions();
@@ -480,7 +481,8 @@
       await setSource("local");
       if (source === "local" && action) action();
     });
-    if (usedLocal()) setSource("local");
+    /* Giọng trên máy đứng đầu và được chọn sẵn; mô hình vẫn chỉ tải khi người dùng bấm nút. */
+    setSource("local", true);
   }
 
   els.speedRange.addEventListener("input", () => {
@@ -555,7 +557,7 @@
 
   S.probeHealth().then((h) => {
     cloudReady = !!(h && h.ready);
-    if (cloudReady) return;
+    if (cloudReady || source === "local") return;
     setStatus("Tạo file WAV cần cập nhật Worker (POST /tts). Vẫn nghe thử được trên máy.", "err");
   });
 })();

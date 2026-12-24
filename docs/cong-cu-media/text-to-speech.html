@@ -394,13 +394,13 @@
           <h2>2 · Giọng đọc</h2>
         </div>
         <div class="tts-sources" id="sourceGroup" role="radiogroup" aria-label="Nguồn giọng">
-          <button type="button" class="tts-style is-on" data-source="cloud" role="radio" aria-checked="true"><strong>Giọng trực tuyến</strong><em>Dùng ngay, không cần tải</em></button>
-          <button type="button" class="tts-style" data-source="local" role="radio" aria-checked="false"><strong>Giọng trên máy</strong><em>12 giọng, không giới hạn, tải 1 lần 272 MB</em></button>
+          <button type="button" class="tts-style is-on" data-source="local" role="radio" aria-checked="true"><strong>Giọng trên máy</strong><em>12 giọng, không giới hạn, tải 1 lần 272 MB</em></button>
+          <button type="button" class="tts-style" data-source="cloud" role="radio" aria-checked="false"><strong>Giọng trực tuyến</strong><em>Dùng ngay, không cần tải</em></button>
         </div>
         <p class="tts-label">Giọng</p>
         <div class="tts-voices" id="voiceGrid" role="radiogroup" aria-label="Chọn giọng"></div>
 
-        <div class="tts-row" id="styleRow">
+        <div class="tts-row" id="styleRow" hidden>
           <div>
             <p class="tts-label">Phong cách</p>
             <div class="tts-styles" role="group">
@@ -420,8 +420,8 @@
           <div class="tts-speed-marks"><span>Chậm</span><span>Chuẩn</span><span>Nhanh</span></div>
         </div>
 
-        <p class="tts-note" id="noteLocal" hidden>Giọng được tạo ngay trên máy bạn, văn bản không gửi đi đâu. Lần đầu cần tải khoảng 272 MB, nên dùng Wi-Fi. Máy yếu có thể chạy chậm. Giọng đọc: <a href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">VieNeu-TTS</a>.</p>
-        <p class="tts-note" id="noteCloud">Nghe thử đọc đoạn đầu bằng giọng đã chọn. Văn bản được gửi tạm tới dịch vụ đọc để tạo giọng — OneTool không lưu văn bản.</p>
+        <p class="tts-note" id="noteLocal">Giọng được tạo ngay trên máy bạn, văn bản không gửi đi đâu. Lần đầu cần tải khoảng 272 MB, nên dùng Wi-Fi. Máy yếu có thể chạy chậm. Giọng đọc: <a href="https://github.com/pnnbao97/VieNeu-TTS" target="_blank" rel="noopener">VieNeu-TTS</a>.</p>
+        <p class="tts-note" id="noteCloud" hidden>Nghe thử đọc đoạn đầu bằng giọng đã chọn. Văn bản được gửi tạm tới dịch vụ đọc để tạo giọng — OneTool không lưu văn bản.</p>
         <div class="tts-actions">
           <button type="button" class="btn btn-outline" id="previewBtn">Nghe thử</button>
           <button type="button" class="btn btn-primary" id="runBtn">Tạo file âm thanh</button>
@@ -573,6 +573,6 @@
 <script src="../assets/js/site.js?v=20261118i"></script>
 <script src="../assets/js/tools/text-to-speech.js?v=20261205b"></script>
 <script src="../assets/js/tools/text-to-speech-local.js?v=20261224a"></script>
-<script src="../assets/js/tools/text-to-speech-ui.js?v=20261224c"></script>
+<script src="../assets/js/tools/text-to-speech-ui.js?v=20261224d"></script>
 </body>
 </html>
