@@ -211,7 +211,7 @@ window.OTCatalog = {
     },
     "text-to-speech": {
       title: "Text to speech tiếng Việt — chữ thành giọng nói | OneTool",
-      desc: "Chuyển văn bản thành giọng nói Việt: chọn nam/nữ, nghe thử, tải WAV. Miễn phí, không đăng ký."
+      desc: "Chuyển văn bản thành giọng nói tiếng Việt: 20 giọng nam, nữ, đủ Bắc, Trung, Nam. Nghe thử, tải file WAV miễn phí, không cần đăng ký, tối đa 8.000 ký tự mỗi lần."
     },
     "ai-summarize": {
       title: "Tóm tắt văn bản AI online miễn phí | OneTool",
@@ -889,49 +889,92 @@ window.OTCatalog = {
       ]
     },
     "text-to-speech": {
-      keywords: "text to speech tiếng việt, văn bản thành giọng nói, chuyển chữ thành giọng nói, đọc văn bản online, tts việt nam miễn phí",
+      keywords: "text to speech tiếng việt, văn bản thành giọng nói, chuyển chữ thành giọng nói, đọc văn bản online, giọng đọc miền bắc, giọng đọc miền nam, giọng đọc miền trung, tts việt nam miễn phí",
       howto: [
-        "Dán văn bản tiếng Việt (tối đa 8.000 ký tự) hoặc mở file .txt.",
-        "Chọn giọng nam/nữ, phong cách và tốc độ.",
-        "Bấm Nghe thử để nghe đoạn đầu, hoặc Tạo file âm thanh rồi tải về."
+        "Dán văn bản tiếng Việt (tối đa 8.000 ký tự) hoặc mở file .txt, .md.",
+        "Chọn Giọng trên máy (12 giọng, tải 1 lần 272 MB) hoặc Giọng trực tuyến (8 giọng, dùng ngay), rồi chọn giọng nam hoặc nữ.",
+        "Bấm Nghe thử để nghe đoạn đầu.",
+        "Bấm Tạo file âm thanh, nghe lại rồi bấm Tải WAV."
       ],
       faqs: [
         {
           q: "Text to speech tiếng Việt có miễn phí không?",
-          a: "Có. OneTool đọc văn bản thành **giọng nói tiếng Việt**, nghe thử ngay và **tải file WAV** — không cần đăng ký."
+          a: "Có. Bạn nghe thử và **tải file WAV** miễn phí, không cần đăng ký. Giọng trên máy không giới hạn số lần; Giọng trực tuyến dùng chung hạn mức miễn phí nên có lúc hết lượt."
         },
         {
           q: "Văn bản có bị lưu không?",
           a: "OneTool không lưu văn bản hay file âm thanh. Với **Giọng trực tuyến**, văn bản được gửi tạm thời tới dịch vụ đọc. Với **Giọng trên máy**, văn bản được đọc ngay trong trình duyệt, không gửi đi đâu."
         },
         {
-          q: "Giọng trực tuyến và Giọng trên máy khác nhau thế nào?",
-          a: "**Giọng trực tuyến** chạy trên máy chủ, dùng ngay nhưng có lúc hết lượt miễn phí. **Giọng trên máy** có 12 giọng Bắc, Trung, Nam và không giới hạn lượt, nhưng lần đầu phải tải khoảng 272 MB và cần máy đủ khỏe."
+          q: "Có giọng miền Nam, miền Trung không?",
+          a: "Có, trong **Giọng trên máy**: miền Bắc 6 giọng, miền Nam 4 giọng (Thùy Dung, Kim Thanh, Minh Triết, Đức Trí), miền Trung 2 giọng (Ngọc Trân, Quang Sơn)."
+        },
+        {
+          q: "Mỗi lần đọc được bao nhiêu chữ?",
+          a: "Tối đa **8.000 ký tự**, tính cả dấu cách. Bài dài hơn thì chia theo từng phần, tạo nhiều file rồi ghép lại trong phần mềm dựng video."
+        },
+        {
+          q: "Tải file MP3 được không?",
+          a: "File tải về là **WAV**, dùng được ngay trong CapCut, Premiere và hầu hết ứng dụng nghe nhạc. Riêng khi Giọng trực tuyến hết lượt, giọng dự phòng có thể trả về file MP3."
         },
         {
           q: "Đọc được tiếng Anh không?",
-          a: "Có. Dán đoạn tiếng Anh hoặc lẫn Việt–Anh. Giọng tối ưu cho **tiếng Việt**."
+          a: "Được với từ tiếng Anh xen trong câu tiếng Việt, nhưng các giọng làm cho **tiếng Việt** nên cách phát âm không chuẩn như giọng bản xứ. Bạn nên nghe thử trước."
         }
       ],
       sections: [
         {
           title: "Text to speech tiếng Việt là gì?",
           paras: [
-            "**Text to speech (TTS)** chuyển chữ thành giọng đọc. OneTool hỗ trợ **tiếng Việt**: chọn giọng nam/nữ, nghe thử, tải **WAV** để gắn video, học từ hoặc voice-over."
+            "**Text to speech (TTS)** là công nghệ đọc chữ thành tiếng. Bạn dán văn bản, chọn giọng, OneTool tạo ra file âm thanh tiếng Việt để nghe hoặc ghép vào video. Công cụ chạy ngay trên trang web, không cần cài phần mềm hay tạo tài khoản."
           ]
         },
         {
-          title: "Cách chuyển văn bản thành giọng nói",
+          title: "Nên chọn Giọng trên máy hay Giọng trực tuyến?",
           paras: [
-            "Dán đoạn cần đọc, chọn giọng, bấm **Nghe thử** (nghe đoạn đầu bằng giọng đã chọn) hoặc **Tạo file âm thanh** để tải file. Tối đa 8.000 ký tự mỗi lần."
+            "Hai nguồn giọng khác nhau ở chỗ giọng được tạo: trên thiết bị của bạn, hoặc trên máy chủ."
+          ],
+          list: [
+            { title: "Giọng trên máy:", text: "12 giọng Bắc, Trung, Nam; không giới hạn lượt; văn bản không rời khỏi máy. Lần đầu phải tải khoảng 272 MB, các lần sau dùng lại bản đã lưu trong trình duyệt. Hợp với người dùng thường xuyên hoặc văn bản riêng tư." },
+            { title: "Giọng trực tuyến:", text: "8 giọng nam và nữ, dùng ngay, không cần tải. Văn bản được gửi tạm tới dịch vụ đọc. Khi hết lượt miễn phí, trang chuyển sang một giọng dự phòng và báo cho bạn biết. Hợp khi dùng điện thoại, mạng 4G hoặc chỉ cần đọc một đoạn ngắn." }
           ]
         },
         {
-          title: "Dùng giọng đọc để làm gì",
+          title: "Giới hạn và định dạng file",
           list: [
-            { title: "Học tập", text: "nghe lại bài, luyện phát âm, đọc cho người khiếm thị." },
-            { title: "Nội dung", text: "voice-over TikTok, Reels, video hướng dẫn." },
-            { title: "Công việc", text: "nghe email / biên bản khi đang di chuyển." }
+            { title: "Độ dài:", text: "tối đa 8.000 ký tự mỗi lần. File mở vào dài hơn sẽ bị cắt ở ký tự thứ 8.000." },
+            { title: "File mở vào:", text: ".txt và .md. Với Word hoặc PDF, hãy sao chép chữ rồi dán vào ô văn bản. Nếu là ảnh chụp, dùng [OCR ảnh](cong-cu-anh/image-ocr.html) để lấy chữ trước." },
+            { title: "File tải về:", text: "WAV không nén, khoảng 3 MB mỗi phút với Giọng trực tuyến và 6 MB mỗi phút với Giọng trên máy." },
+            { title: "Tốc độ phát:", text: "từ 0,75× đến 1,25×, chỉ áp dụng khi nghe trên trang. File tải về luôn ở tốc độ chuẩn; muốn nhanh hay chậm hơn thì chỉnh trong phần mềm dựng video." },
+            { title: "Thiết bị:", text: "Giọng trên máy cần trình duyệt đời mới và máy có từ 2 GB RAM. Máy không đáp ứng được sẽ tự chuyển sang Giọng trực tuyến." }
+          ]
+        },
+        {
+          title: "Dùng giọng đọc để làm gì?",
+          list: [
+            { title: "Lồng tiếng video:", text: "đọc kịch bản cho TikTok, Reels, YouTube, video giới thiệu sản phẩm. Cần phụ đề đi kèm thì đưa file vừa tạo vào [Tạo phụ đề SRT](cong-cu-media/subtitle-srt.html)." },
+            { title: "Học tập:", text: "nghe lại bài khi đi xe buýt, soát bài viết bằng tai để tìm câu lủng củng, cho người học tiếng Việt nghe cách phát âm." },
+            { title: "Công việc:", text: "tạo lời chào tổng đài, thông báo tại cửa hàng, thuyết minh cho slide." },
+            { title: "Người khó đọc chữ nhỏ:", text: "chuyển tin nhắn, bài báo dài thành tiếng cho ông bà nghe." }
+          ]
+        },
+        {
+          title: "Mẹo để giọng đọc tự nhiên hơn",
+          list: [
+            { title: "Đặt đủ dấu câu:", text: "dấu phẩy và dấu chấm quyết định chỗ nghỉ. Câu quá dài nên tách làm hai." },
+            { title: "Viết đủ dấu tiếng Việt:", text: "văn bản không dấu sẽ bị đọc sai gần hết." },
+            { title: "Viết rõ chữ viết tắt:", text: "đổi \"KH\" thành \"khách hàng\", \"SP\" thành \"sản phẩm\"." },
+            { title: "Kiểm tra số tiền, ngày giờ:", text: "nghe lại những chỗ này. Nếu đọc chưa đúng ý, hãy viết bằng chữ; với số tiền có thể dùng [Đọc số thành chữ](cong-cu-tien-ich/number-to-words.html)." },
+            { title: "Nghe thử vài giọng:", text: "mỗi giọng hợp một kiểu nội dung, như tin tức, đọc truyện hay trò chuyện." }
+          ]
+        },
+        {
+          title: "Lỗi hay gặp và cách xử lý",
+          list: [
+            { title: "Báo giọng trực tuyến hết lượt:", text: "chuyển sang Giọng trên máy, hoặc quay lại sau." },
+            { title: "Không tải được giọng trên máy:", text: "kiểm tra mạng và dung lượng trống. Cửa sổ ẩn danh thường xóa phần đã tải khi đóng, nên hãy dùng cửa sổ thường." },
+            { title: "Tạo giọng quá chậm hoặc báo thiếu bộ nhớ:", text: "đóng bớt tab, thử đoạn ngắn hơn, hoặc dùng Giọng trực tuyến." },
+            { title: "Không nghe thấy tiếng:", text: "kiểm tra âm lượng và xem tab có đang bị tắt tiếng không, rồi bấm nút phát trong khung Nghe & tải." }
           ]
         }
       ]

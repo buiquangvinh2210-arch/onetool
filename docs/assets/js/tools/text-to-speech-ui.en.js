@@ -135,7 +135,8 @@
       b.setAttribute("aria-checked", String(on));
     });
     /* Giọng trên máy đã có sẵn phong cách theo từng giọng. */
-    els.styleRow.hidden = local;
+    /* Gemini và giọng trên máy đều không nhận phong cách → ẩn cho đến khi có nguồn dùng được. */
+    els.styleRow.hidden = true;
     els.noteCloud.hidden = local;
     els.noteLocal.hidden = !local;
     if (local && !localState) localState = usedLocal() ? "ready" : "download";
@@ -222,7 +223,7 @@
   }
 
   function settingsKey() {
-    return source + "|" + voice + "|" + style + "|" + speed();
+    return source + "|" + voice;
   }
 
   function applyPlaybackRate() {
@@ -231,7 +232,7 @@
 
   function hintIfChanged() {
     if (blob && madeWith && madeWith !== settingsKey()) {
-      setStatus("Voice or speed changed. Click Create audio file again to apply it to the download.", "");
+      setStatus("Voice changed. Click Create audio file again to apply it to the download.", "");
     }
   }
 

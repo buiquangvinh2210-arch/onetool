@@ -212,7 +212,7 @@ window.OTCatalog = {
     },
     "text-to-speech": {
       title: "Free Text to Speech Online — Natural Voices, WAV Download | OneTool",
-      desc: "Convert text to speech: choose a male or female voice, preview it and download a WAV. Free, no sign-up."
+      desc: "Free Vietnamese text to speech: 20 male and female voices with Northern, Central and Southern accents. Preview, then download WAV. No sign-up."
     },
     "ai-summarize": {
       title: "Free AI Text Summarizer Online | OneTool",
@@ -890,49 +890,92 @@ window.OTCatalog = {
       ]
     },
     "text-to-speech": {
-      keywords: "text to speech, tts online free, convert text to voice, read text aloud online, vietnamese text to speech",
+      keywords: "vietnamese text to speech, vietnamese tts free, text to voice vietnamese, vietnamese voice generator, northern vietnamese accent, southern vietnamese accent, central vietnamese accent, read vietnamese text aloud",
       howto: [
-        "Paste your text (up to 8,000 characters) or open a .txt file.",
-        "Choose a male/female voice, style and speed.",
-        "Click Preview to hear the opening, or Create audio file and download it."
+        "Paste Vietnamese text (up to 8,000 characters) or open a .txt or .md file.",
+        "Choose On-device voices (12 voices, one-time 272 MB download) or Online voices (8 voices, ready right away), then pick a male or female voice.",
+        "Click Preview to hear the opening.",
+        "Click Create audio file, listen, then click Download WAV."
       ],
       faqs: [
         {
           q: "Is the text to speech tool free?",
-          a: "Yes. OneTool reads text aloud in **Vietnamese**, lets you preview it right away and **download a WAV file** — no sign-up needed."
+          a: "Yes. Previewing and **downloading the WAV file** are free, with no sign-up. On-device voices have no usage limit; Online voices share a free quota, so they sometimes run out."
         },
         {
           q: "Is my text stored?",
           a: "OneTool doesn't store your text or audio files. With **Online voices**, the text is sent temporarily to the speech service. With **On-device voices**, it is read right in your browser and never leaves your device."
         },
         {
-          q: "What is the difference between Online voices and On-device voices?",
-          a: "**Online voices** run on a server and work right away, but sometimes run out of free quota. **On-device voices** offer 12 Northern, Central and Southern voices with no usage limit, but need a one-time download of about 272 MB and a reasonably fast device."
+          q: "Are there Southern and Central Vietnamese accents?",
+          a: "Yes, in **On-device voices**: 6 Northern voices, 4 Southern voices (Thùy Dung, Kim Thanh, Minh Triết, Đức Trí) and 2 Central voices (Ngọc Trân, Quang Sơn)."
+        },
+        {
+          q: "How much text can I convert at once?",
+          a: "Up to **8,000 characters**, spaces included. Split longer pieces into parts, create several files, then join them in your video editor."
+        },
+        {
+          q: "Can I download an MP3?",
+          a: "The download is a **WAV** file, which works right away in CapCut, Premiere and most music players. When Online voices run out of quota, the backup voice may return an MP3 file instead."
         },
         {
           q: "Can it read English?",
-          a: "Yes. Paste English or mixed Vietnamese–English text. The voices are optimized for **Vietnamese**."
+          a: "English words inside a Vietnamese sentence are fine, but the voices are made for **Vietnamese**, so English won't sound native. Preview it first."
         }
       ],
       sections: [
         {
           title: "What is text to speech?",
           paras: [
-            "**Text to speech (TTS)** turns written text into a spoken voice. On OneTool you can pick a male or female voice, preview it and download a **WAV** for videos, vocabulary practice or voice-overs."
+            "**Text to speech (TTS)** turns written text into spoken audio. Paste your text, pick a voice, and OneTool creates a Vietnamese audio file to listen to or add to a video. It runs right on this web page, with no software to install and no account."
           ]
         },
         {
-          title: "How to convert text to speech",
+          title: "On-device or Online voices: which should you pick?",
           paras: [
-            "Paste your text, pick a voice, then click **Preview** (hear the opening in the chosen voice) or **Create audio file** to download it. Up to 8,000 characters at a time."
+            "The difference is where the voice is created: on your own device, or on a server."
+          ],
+          list: [
+            { title: "On-device voices:", text: "12 Northern, Central and Southern Vietnamese voices; no usage limit; your text never leaves your device. The first use downloads about 272 MB; after that the copy saved in your browser is reused. Best for regular use or private text." },
+            { title: "Online voices:", text: "8 male and female voices, ready right away with nothing to download. Your text is sent temporarily to a speech service. When the free quota runs out, the page switches to a single backup voice and tells you. Best on a phone, on mobile data, or for a short passage." }
           ]
         },
         {
-          title: "What to use it for",
+          title: "Limits and file formats",
           list: [
-            { title: "Learning", text: "listen to lessons, practice pronunciation, read aloud for visually impaired users." },
-            { title: "Text", text: "voice-overs for TikTok, Reels and tutorials." },
-            { title: "Work", text: "listen to emails or meeting notes on the go." }
+            { title: "Length:", text: "up to 8,000 characters at a time. A longer file is cut off at character 8,000." },
+            { title: "Files you can open:", text: ".txt and .md. For Word or PDF, copy the text and paste it into the box. For a photo or screenshot, get the text first with [Image OCR](cong-cu-anh/image-ocr.html)." },
+            { title: "Download:", text: "uncompressed WAV, about 3 MB per minute with Online voices and 6 MB per minute with On-device voices." },
+            { title: "Playback speed:", text: "from 0.75× to 1.25×, only while listening on this page. The downloaded file is always at normal speed; change it in your video editor if you need it faster or slower." },
+            { title: "Device:", text: "On-device voices need an up-to-date browser and at least 2 GB of RAM. Devices that can't run them switch to Online voices automatically." }
+          ]
+        },
+        {
+          title: "What can you use it for?",
+          list: [
+            { title: "Video voice-over:", text: "narrate scripts for TikTok, Reels, YouTube and product videos. If you need subtitles too, put the new audio file into [SRT Subtitle Generator](cong-cu-media/subtitle-srt.html)." },
+            { title: "Study:", text: "listen to your notes on the bus, proofread by ear to catch clumsy sentences, or hear how Vietnamese is pronounced if you are learning it." },
+            { title: "Work:", text: "phone greetings, in-store announcements, narration for slides." },
+            { title: "People who struggle with small print:", text: "turn long messages and articles into audio for parents and grandparents." }
+          ]
+        },
+        {
+          title: "Tips for a more natural voice",
+          list: [
+            { title: "Use punctuation:", text: "commas and full stops decide where the voice pauses. Split very long sentences in two." },
+            { title: "Keep Vietnamese diacritics:", text: "text without diacritics will be read almost entirely wrong." },
+            { title: "Spell out abbreviations:", text: "change \"KH\" to \"khách hàng\" (customer) and \"SP\" to \"sản phẩm\" (product)." },
+            { title: "Check amounts, dates and times:", text: "listen to these parts again. If they don't sound right, write them out in words; for amounts of money you can use [Number to words](cong-cu-tien-ich/number-to-words.html)." },
+            { title: "Try a few voices:", text: "each voice suits a different kind of content, such as news, stories or casual talk." }
+          ]
+        },
+        {
+          title: "Common errors and fixes",
+          list: [
+            { title: "Online voices are out of quota:", text: "switch to On-device voices, or come back later." },
+            { title: "On-device voices won't download:", text: "check your connection and free storage. Private windows usually delete the download when closed, so use a normal window." },
+            { title: "Very slow, or out of memory:", text: "close some tabs, try a shorter passage, or use Online voices." },
+            { title: "No sound:", text: "check the volume and whether the tab is muted, then press play in the Listen & download panel." }
           ]
         }
       ]
